@@ -1,0 +1,62 @@
+name: Share a bank format
+description: Send a format you made in Pursefolk, so that others who use your bank can read its files too.
+title: "Bank format: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping others who use your bank.
+
+        **Everything here is public, with the name of your GitHub account.** Never send a real file from your bank.
+
+        In Pursefolk, open a file that your own format read and choose **Share this format**. It saves two files: the format, which ends in `.toml`, and a made-up file, which ends in `.csv`. Read both before you send them. The app can't always tell what is a name, so look for yours beside the account number and in the names of the columns.
+  - type: input
+    id: bank
+    attributes:
+      label: Bank and country
+      placeholder: My Bank, Singapore
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: What the file is for
+      description: The kind of account, and where you download the file. Leave out the account number.
+      placeholder: Credit card, from the bank's website under "Export transactions"
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: The format
+      description: Open the `.toml` file in a text editor, such as TextEdit, and paste all of it here.
+      render: toml
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: The made-up file
+      description: >-
+        Open the `.csv` file in a text editor too, and not in a spreadsheet, which can change its dates and
+        amounts. Paste all of it here. If it is too long, write "attached" and add the file under "Anything else".
+      render: csv
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: For example, lines that the format doesn't read, or words that you left out.
+  - type: checkboxes
+    id: agreed
+    attributes:
+      label: Before you send it
+      options:
+        - label: I read both files. Nothing in them says who I am, and no amount, account number or transaction is real.
+          required: true
+        - label: >-
+            You may use, change and publish both files as part of Pursefolk, which others can copy. You may use an AI
+            service to check or improve them. If I ask you to remove them, copies that others have can't be taken back.
+          required: true
