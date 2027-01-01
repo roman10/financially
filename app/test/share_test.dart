@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
+import 'browser.dart';
 import 'files_support.dart';
 
 const _csv = '''
@@ -89,6 +91,19 @@ void main() {
     await tester.tap(find.text('Done'));
     await pumpPages(tester);
     expect((app.places.current as FilesPlace).isToShare, isFalse);
+  });
+
+  testApp('opens the form with nothing filled in', (tester) async {
+    final browser = UrlLauncherPlatform.instance = Browser();
+    await pumpFile(tester);
+    await tester.tap(find.text('Share this format'));
+    await pumpPages(tester);
+    await tester.ensureVisible(find.text('Open the form'));
+    await tester.tap(find.text('Open the form'));
+    await pumpPages(tester);
+    expect(browser.opened, [
+      'https://github.com/roman10/financially/issues/new?template=bank-format.yml',
+    ]);
   });
 
   testApp('fits a small window', (tester) async {

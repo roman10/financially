@@ -259,7 +259,10 @@ leads to the privacy policy before anything else.
   little Markdown that `partsOf` reads.
 - **Flutter finds the licences of all Dart packages by itself.** Those of the fonts and of the libraries that aren't
   Dart are in `addLicences`. Whoever adds such a library, or takes a newer PDFium or ONNX Runtime, brings its licences up to date there.
-- **The app opens no web page.** It shows `contactAddress` for the person to copy.
+- **The app's own licence is above the others,** in `OwnLicence`, with the address of the source, as its app store exception
+  asks. `assets/licenses/Pursefolk.txt` is `LICENSE-EXCEPTION.md` without its Markdown, and `LICENSE`: a test checks that. The Mac's own About
+  window has the same in `AppInfo.xcconfig`.
+- **None of these pages opens a web page.** They show `contactAddress` and `sourceAddress` for the person to copy.
 
 ## AI apps
 

@@ -5,9 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../screen.dart';
+import 'contact.dart';
+import 'copy_address.dart';
 
-/// Adds the licences that Flutter doesn't find by itself: those of the fonts, and of the libraries that
-/// aren't written in Dart, which the packages bring along without theirs.
+/// Adds the licences that Flutter doesn't find by itself: that of the app, and those of the fonts and of the
+/// libraries that aren't written in Dart, which the packages bring along without theirs.
 void addLicences() => LicenseRegistry.addLicense(() async* {
   for (final MapEntry(key: name, value: file) in _ours.entries) {
     // `loadString` would start an isolate for each long one, which takes longer than reading it.
@@ -23,6 +25,7 @@ const _ours = {
   'ONNX Runtime': 'assets/licenses/ONNX Runtime.txt',
   'PDFium': 'assets/licenses/PDFium.txt',
   'PP-OCRv6': 'assets/licenses/PP-OCRv6.txt',
+  'Pursefolk': 'assets/licenses/Pursefolk.txt',
   'SQLite3 Multiple Ciphers': 'assets/licenses/SQLite3 Multiple Ciphers.txt',
 };
 
@@ -45,7 +48,27 @@ Future<List<Licences>> readLicences() async {
     ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 }
 
-/// The names of all that the app is made with. [onOpen] gets the one that was pressed.
+/// What the app itself is under, and where its source is.
+class OwnLicence extends StatelessWidget {
+  const OwnLicence({super.key});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        'Copyright © 2026 roman10 and the Pursefolk contributors. Pursefolk is free software under version 3 '
+        'of the GNU Affero General Public License, with an exception for app stores. You may share and change '
+        'it under those terms. It comes without any warranty. Its source is here:',
+        style: TextStyle(color: context.tones.ink2),
+      ),
+      const SizedBox(height: 10),
+      const CopyAddress(sourceAddress),
+    ],
+  );
+}
+
+/// The licence of the app, and the names of all that it is made with. [onOpen] gets the one that was pressed.
 class LicenceList extends StatefulWidget {
   const LicenceList({required this.onOpen, this.padding = EdgeInsets.zero, super.key});
   final ValueChanged<Licences> onOpen;
@@ -73,9 +96,16 @@ class _LicenceListState extends State<LicenceList> {
         itemBuilder: (context, i) => i == 0
             ? Padding(
                 padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-                child: Text(
-                  'Pursefolk is made with the work of others. Each has a licence.',
-                  style: TextStyle(color: context.tones.ink2),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const OwnLicence(),
+                    const SizedBox(height: 18),
+                    Text(
+                      'Pursefolk is made with the work of others. Each has a licence. Its own is in the list too.',
+                      style: TextStyle(color: context.tones.ink2),
+                    ),
+                  ],
                 ),
               )
             : _row(all[i - 1]),

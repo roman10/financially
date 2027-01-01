@@ -487,6 +487,7 @@ void main() {
     await tap(tester, 'Licences');
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
+    expect(find.text(sourceAddress), findsOne);
     await tap(tester, 'Figtree');
     await tester.pumpAndSettle();
     expect(find.textContaining('SIL OPEN FONT LICENSE'), findsWidgets);

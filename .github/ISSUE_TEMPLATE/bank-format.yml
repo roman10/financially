@@ -57,6 +57,8 @@ body:
         - label: I read both files. Nothing in them says who I am, and no amount, account number or transaction is real.
           required: true
         - label: >-
+            I send both files under the [contributor terms](https://github.com/roman10/financially/blob/main/CONTRIBUTOR-TERMS.md).
+            The maintainer may also offer them under other terms, including in a paid closed version.
             You may use, change and publish both files as part of Pursefolk, which others can copy. You may use an AI
             service to check or improve them. If I ask you to remove them, copies that others have can't be taken back.
           required: true

@@ -12,5 +12,6 @@ PRODUCT_BUNDLE_IDENTIFIER = com.roman10.pursefolk
 PRODUCT_BUNDLE_IDENTIFIER[config=Debug] = com.roman10.pursefolk.dev
 PRODUCT_BUNDLE_IDENTIFIER[config=Profile] = com.roman10.pursefolk.dev
 
-// The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 Pursefolk
+// The copyright displayed in application information, with the licence and where the source is. Two slashes
+// would start a comment, so the address has none.
+PRODUCT_COPYRIGHT = Copyright © 2026 roman10 and the Pursefolk contributors. Under the GNU AGPL, version 3, with an exception for app stores. Source: github.com/roman10/financially

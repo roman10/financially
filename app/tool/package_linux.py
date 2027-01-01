@@ -53,7 +53,13 @@ Description: Your finances, on your own devices
 """
 
 COPYRIGHT = """\
-Copyright 2026 Pursefolk
+Copyright 2026 roman10 and the Pursefolk contributors
+Source: https://github.com/roman10/financially
+
+Pursefolk is free software: you can redistribute it and change it under the
+terms of version 3 of the GNU Affero General Public License, with an exception
+for app stores. It comes without any warranty. The licence and the exception
+are in the app too, under Licences.
 
 The licences of what it is built with are in
 /usr/lib/pursefolk/data/flutter_assets/NOTICES.Z, which gzip can read.

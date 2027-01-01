@@ -145,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(item('About $appName'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Copyright © 2026 Pursefolk'), findsOne);
+    expect(find.textContaining('Copyright © 2026 roman10'), findsOne);
     await pressCommand(tester, LogicalKeyboardKey.keyQ);
     expect(asked, ['close', 'close']);
     await tester.tap(find.text('Close'));

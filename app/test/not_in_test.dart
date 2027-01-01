@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../packages/pdf_text/test/pdf_writer.dart' show pdf, typed;
+import 'browser.dart';
 import 'files_support.dart';
 import 'phone/phone_support.dart';
 
@@ -87,7 +87,7 @@ void main() {
   });
 
   testApp('a list of payments of Wise leads to the statements to make there', (tester) async {
-    final browser = UrlLauncherPlatform.instance = _Browser();
+    final browser = UrlLauncherPlatform.instance = Browser();
     final history = (
       name: 'wise.pdf',
       bytes: pdf([
@@ -174,18 +174,4 @@ void main() {
     await tap(tester, find.bySemanticsLabel('Put back 2 files from Wise'));
     expect(find.bySemanticsLabel('Leave out 2 files from Wise'), findsOne);
   });
-}
-
-class _Browser extends UrlLauncherPlatform {
-  final opened = <String>[];
-  bool isThere = true;
-
-  @override
-  LinkDelegate? get linkDelegate => null;
-
-  @override
-  Future<bool> launchUrl(String url, LaunchOptions options) async {
-    if (isThere) opened.add(url);
-    return isThere;
-  }
 }

@@ -11,7 +11,7 @@ const csv = '''
 Savings account of Jane Example 111-222222-3
 Ledger Balance as at 31 Mar 2030,"11,993.00"
 
-Date,Narrative,Amount,Card of Jane
+Date,Narration,Amount,Card of Jane
 01/03/2030,SALARY,"12,000.00",x
 28/03/2030,EXAMPLE CAFE,-3.50,x
 29/03/2030,EXAMPLE CAFE,-3.50,x
@@ -51,7 +51,7 @@ void main() {
   });
 
   test('points out the words that could be a name, and not those of any bank', () {
-    expect(share(csv).words, containsAll(['Jane', 'Example', 'Narrative']));
+    expect(share(csv).words, containsAll(['Jane', 'Example', 'Narration']));
     expect(share(csv).words, isNot(contains('Savings')));
     expect(share(csv).words, isNot(contains('Date')));
   });
@@ -98,7 +98,7 @@ void main() {
   });
 
   test('a number in the name of a column is always left out', () {
-    final text = csv.replaceFirst('Narrative', 'Card 12345678');
+    final text = csv.replaceFirst('Narration', 'Card 12345678');
     final shared = share(text);
     expect('${shared.format}${shared.sample}', isNot(contains('12345678')));
     expect(shared.problem, isNull);

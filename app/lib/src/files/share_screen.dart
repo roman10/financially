@@ -9,14 +9,15 @@ import 'package:path/path.dart' as p;
 
 import '../about/contact.dart';
 import '../screen.dart';
+import '../shell/open_link.dart';
 
 /// The format that a person made for the file [fileId], with a made-up file to try it on. All of both
 /// can be read before they are saved. The app sends nothing: the person does, if they want to.
 ///
 /// Both are shown while amounts are hidden too, because every amount in them is made up.
 ///
-/// The privacy policy says all this. If the app sent the files, or opened a page with them filled in,
-/// that wouldn't be true any more.
+/// The privacy policy says all this. The form on GitHub opens empty, in the browser. If the app sent
+/// the files, or opened a page with them filled in, that wouldn't be true any more.
 class ShareScreen extends StatelessWidget {
   const ShareScreen(this.fileId, {super.key});
   final String fileId;
@@ -244,23 +245,30 @@ class _Beside extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Send both files on GitHub, where anybody can see them with the name of your account '
-                'there. Copies that others have made can’t be taken back.',
+                'Send both files with a form on GitHub, where anybody can see them with the name of '
+                'your account there. Copies that others have made can’t be taken back. The form opens '
+                'empty in your browser, and you paste both files into it.',
                 style: style,
               ),
-              const SizedBox(height: 8),
-              const Text(contactAddress),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Button(
-                  'Copy the address',
-                  isQuiet: true,
-                  onPressed: () {
-                    unawaited(Clipboard.setData(const ClipboardData(text: contactAddress)));
-                    App.of(context).toasts.show('The address is copied');
-                  },
-                ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  Button(
+                    'Open the form',
+                    isQuiet: true,
+                    onPressed: () => unawaited(openLink(formatForm, App.of(context).toasts)),
+                  ),
+                  Button(
+                    'Copy the address',
+                    isQuiet: true,
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: '$formatForm')));
+                      App.of(context).toasts.show('The address is copied');
+                    },
+                  ),
+                ],
               ),
             ],
           ),

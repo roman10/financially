@@ -133,6 +133,7 @@ each other directly, over the local network and encrypted.
 If you label a bank's file, or confirm that the app reads it right, you can help others who use that bank.
 Nothing is shared unless you press “Share this format”, and the app doesn't send anything itself. It makes
 two files and shows you all that is in them. You choose where to save them, and whether to send them to us.
+“Open the form” opens an empty form on GitHub in your browser, with nothing of either file in it.
 
 - **The format** says how to read a file from that bank, with the words described above.
 - **The sample** is a made-up file with the same layout. Every amount, account number and date is replaced,

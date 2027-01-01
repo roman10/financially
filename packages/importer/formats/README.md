@@ -14,7 +14,7 @@ You can add your bank without changing any code and without waiting for a new ve
 
 If your format has the same `id` as a built-in one, yours is used in its place.
 
-To share a format with everyone, send us the file along with a made-up CSV that has the same layout, also if your bank gives an Excel file. In the app, “Share this format” above a file that your own format read saves both, and shows you all that is in them. `fin sample FILE --to made-up.csv` makes only the second, from a CSV or Excel file: it replaces every name, number, amount and day, and keeps the names of the columns and words that any bank uses. Read it before you send it. For a PDF, send the text of its pages with everything made up. Never send a real one.
+To share a format with everyone, send us the file with [the form on GitHub](https://github.com/roman10/financially/issues/new?template=bank-format.yml), along with a made-up CSV that has the same layout, also if your bank gives an Excel file. In the app, “Share this format” above a file that your own format read saves both, and shows you all that is in them. `fin sample FILE --to made-up.csv` makes only the second, from a CSV or Excel file: it replaces every name, number, amount and day, and keeps the names of the columns and words that any bank uses. Read it before you send it. For a PDF, send the text of its pages with everything made up. Never send a real one.
 
 ### With the help of an AI assistant
 
@@ -24,6 +24,12 @@ An assistant can write a format from such a sample. It never needs the file from
 2. Give the assistant the sample and this page, and say which bank it is from and what kind of account it is about.
 3. Have it try the format on the sample with `fin formats --formats FOLDER made-up.csv`, until every line is understood and the rows add up.
 4. Try the format on the real file yourself with the same command, and compare a few rows and the balance with what the bank says. A sample can't show everything: a word that only this bank uses is made up in it, so a pattern in `[find]` or `[rows]` can need the real one.
+
+### Add it to this package
+
+`dart run tool/add_format.dart my-bank.toml made-up.csv --id xx.my-bank.account`, in `packages/importer`, checks a format with its made-up file: that the app can't read the file yet, that the format does, and that it fits none of the files of the other formats. It then adds both, with what the test expects, and shows what it read. Compare that with the file, above all whether money in and out are the right way round. With `--check` it writes nothing. It only takes simple tables in CSV files. A format for anything else is added by hand.
+
+The `id` starts with the country of the bank, if it is in one. A newer layout of the same file ends in `.v2`.
 
 ## Formats the app writes
 

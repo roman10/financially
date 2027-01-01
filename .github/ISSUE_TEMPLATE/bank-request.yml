@@ -1,0 +1,50 @@
+name: Request a bank
+description: Tell us about a bank file that Pursefolk can't read, such as a PDF.
+title: "Bank request: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't attach or paste anything from your bank.** Everything here is public, with the name of your GitHub account.
+
+        If your bank also has CSV or Excel files, you don't have to wait. Pursefolk can learn one when you tell it what the columns are. Then choose **Share this format** in the app, and use the form "Share a bank format", so that others can read such files too.
+  - type: input
+    id: bank
+    attributes:
+      label: Bank and country
+      placeholder: My Bank, Singapore
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: What the file is for
+      description: The kind of account, and where you download the file. Leave out the account number.
+      placeholder: Credit card, the monthly statement from the bank's website
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of file
+      options:
+        - PDF
+        - Scanned PDF
+        - CSV
+        - Excel
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: happens
+    attributes:
+      label: What Pursefolk says about it
+      description: Write it in your own words. Leave out names, numbers and amounts.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send it
+      options:
+        - label: Nothing here says who I am, and there is no account number, amount or file from my bank.
+          required: true

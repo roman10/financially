@@ -56,11 +56,32 @@ void main() {
       'ONNX Runtime',
       'PDFium',
       'PP-OCRv6',
+      'Pursefolk',
       'SQLite3 Multiple Ciphers',
     ]) {
       final text = names.firstWhere((licences) => licences.name == name).text;
       expect(text.map((it) => it.text).join(), contains(RegExp('[Cc]opyright')), reason: name);
     }
+  });
+
+  test('the licence in the app is the one of the repository', () {
+    final shown = File('assets/licenses/Pursefolk.txt').readAsStringSync();
+    // Without its Markdown, and with each point on one line, which is how the app can show it.
+    final exception = File('../LICENSE-EXCEPTION.md')
+        .readAsStringSync()
+        .replaceAll(RegExp('^#+ ', multiLine: true), '')
+        .replaceAll('**', '')
+        .replaceAllMapped(RegExp(r'\[([^\]]*)\]\([^)]*\)'), (link) => link[1]!)
+        .replaceAll(RegExp('\n +'), ' ');
+    expect(shown, '$exception\n${File('../LICENSE').readAsStringSync()}');
+  });
+
+  test('the Mac names the licence and the source in its About window', () {
+    final config = File('macos/Runner/Configs/AppInfo.xcconfig').readAsStringSync();
+    final shown = RegExp('PRODUCT_COPYRIGHT = (.*)').firstMatch(config)![1]!;
+    expect(shown, contains('AGPL'));
+    expect(shown, contains(sourceAddress.replaceFirst('https://', '')));
+    expect(shown, isNot(contains('//')), reason: 'It would start a comment.');
   });
 
   testApp('the menus of a computer lead to all three', (tester) async {
@@ -84,6 +105,8 @@ void main() {
     await shows(showHelp, find.text(contactAddress));
     await shows(showPrivacy, find.textContaining('We have no server'));
     await shows(showLicences, find.text('Figtree'));
+    await shows(showLicences, find.text(sourceAddress));
+    await shows(showLicences, find.textContaining('GNU Affero General Public License'));
     expect(menus(tester).keys, containsAll(['Help', 'Privacy', 'Licences']));
   });
 
