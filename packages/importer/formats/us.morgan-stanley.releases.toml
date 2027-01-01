@@ -1,0 +1,35 @@
+# Morgan Stanley StockPlan Connect: shares that a company released to an employee, saved as CSV from
+# the activity report. The price is what a share was worth that day. No money moves.
+id = "us.morgan-stanley.releases"
+bank = "Morgan Stanley"
+account = "Assets:MorganStanley"
+currency = "USD"
+note = "This report writes “$” without saying whose dollars, and some downloads have been in another currency than US dollars. It was read as US dollars, so compare a price in it with the one that day on Morgan Stanley’s website. If they differ, undo this import."
+
+[match]
+header = [
+  "Date", "Order Number", "Plan", "Type", "Order Status", "Price", "Quantity",
+  "Net Share Proceeds", "Net Share Proceeds", "Tax Payment Method",
+]
+
+[columns]
+day = "Date"
+text = ["Type", "Plan"]
+reference = "Order Number"
+
+[read]
+day = "%d-%b-%Y"
+
+[expect]
+"Order Status" = ["Completed"]
+
+[trades]
+action = "Type"
+vested = ["Released Shares"]
+units = "Quantity"
+price = "Price"
+commodity = "{Plan}"
+
+# All shares are as they are since the split, also those from before it.
+[since_split]
+'^GSU' = "20 for 1 after 2022-07-15"

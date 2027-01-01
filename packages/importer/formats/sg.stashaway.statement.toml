@@ -1,0 +1,99 @@
+# StashAway monthly statements, the PDFs. One is about several portfolios. Each has a table of what it
+# holds, and one of its transactions if there were any.
+#
+# The money in a portfolio is what all of it is worth less its investments. The line for cash isn't
+# used for that. In the month of the first deposit, it has that deposit as if it had been there before,
+# and it can be in US dollars.
+id = "sg.stashaway.statement"
+bank = "StashAway"
+
+[match]
+# There was a second column of the total value until April 2026.
+header = ["Date", "Transaction", "Units", "Value Per Unit", "Total Value", ["Total Value", ""]]
+contains = '^PORTFOLIO DETAILS / '
+
+[pdf]
+# The number of the page.
+end = '^\d+$'
+
+[[accounts]]
+above = '^Simple Plus$'
+worth = '^Simple Plus,(\$[\d,.]+|-),.*,(\$[\d,.]+|-)$'
+account = "Assets:StashAway:Simple-Plus"
+
+[[accounts]]
+above = '^Simple SGD$'
+worth = '^Simple SGD,(\$[\d,.]+|-),.*,(\$[\d,.]+|-)$'
+account = "Assets:StashAway:Simple-SGD"
+
+# The rest of its name is how long it runs. There can be several at a time.
+[[accounts]]
+above = '^Simple Guaranteed \('
+worth = '^Simple Guaranteed,(\$[\d,.]+|-),.*,(\$[\d,.]+|-)$'
+account = "Assets:StashAway:Simple-Guaranteed"
+
+[[accounts]]
+above = '^Income Investing$'
+worth = '^Income Investing,(\$[\d,.]+|-),.*,(\$[\d,.]+|-)$'
+account = "Assets:StashAway:Income-Investing"
+
+# Since May 2026, its rows have "-" in place of every amount. The line for all of it has what was paid
+# in or out, and the fee, and the table of what it holds has the rest.
+[accounts.sums]
+"Deposit" = '^Income Investing,(?:\$[\d,.]+|-),(-?\$[\d,.]+|-),'
+"Withdrawal" = '^Income Investing,(?:\$[\d,.]+|-),(-?\$[\d,.]+|-),'
+"Management fee" = '^Income Investing,.*,(-?\$[\d,.]+|-),(?:\$[\d,.]+|-)$'
+
+[holdings]
+header = [
+  "", "Opening Balance", ["Bought", "Investment"], ["Sold", "Redemption"], ["Rebates", "Dividends"],
+  "Closing Balance", "Profit/Loss %", "Total",
+]
+name = 1
+commodity = '\(([A-Z0-9]+)\)$'
+opening = "Opening Balance"
+arrived = "Bought"
+left = "Sold"
+closing = "Closing Balance"
+units = "Total"
+skip = ['^Cash [A-Z]{3}\b', '^Total$']
+income = "Rebates"
+income_rows = ["Dividend rebate"]
+sum = '^Total$'
+
+[find]
+account = '^((?=\w*\d)[A-Z0-9]{8})(?:,|$)'
+currency = '^(?:Reporting Currency: |,,,\()([A-Z]{3})(?:\),|$)'
+balance_day = '^\d+ \w+ \d+ - (\d+ \w+ \d+)$'
+
+[split]
+column = "Transaction"
+pattern = '(Deposit|Withdrawal|Management fee|Dividend rebate|Buy|Sell|Portfolio investment|Portfolio redemption)(?: \([^()]*\)| ([A-Z0-9]+))?'
+
+[columns]
+day = "Date"
+text = "Transaction"
+amount = [5, 6]
+
+[direction]
+column = 7
+money_in = ["Deposit", "Dividend rebate"]
+money_out = ["Withdrawal", "Management fee"]
+
+[read]
+day = "%d %b %Y"
+
+[rows]
+skip = ['^,,,\([A-Z]{3}\),']
+
+[continued]
+text = "Transaction"
+
+[trades]
+action = 7
+arrived = ["Buy", "Portfolio investment"]
+left = ["Sell", "Portfolio redemption"]
+units = "Units"
+price = "Value Per Unit"
+commodity = "{8}"
+cash = true

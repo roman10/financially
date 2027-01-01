@@ -1,0 +1,16 @@
+name: sync
+description: Brings the ledgers of several devices together through files that only they can read.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  crypto: ^3.0.7
+  ledger: ^0.1.0
+  path: ^1.9.1
+  # 4.1.0 and later need Dart 3.13.
+  sodium: ^4.0.4
+  sqlite3: ^3.5.2
+dev_dependencies:
+  test: ^1.31.0

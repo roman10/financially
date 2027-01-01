@@ -1,0 +1,28 @@
+# UOB current and savings accounts, saved from online banking. Every row has the balance after it.
+id = "sg.uob.savings"
+bank = "UOB"
+account = "Assets:UOB"
+
+# Files from the end of 2026 on don't have the currency, only the name of the product. Add a product
+# only if it can't be in another currency.
+[currencies]
+"One Account" = "SGD"
+
+[match]
+header = [
+  "Transaction Date", "Transaction Description", "Withdrawal", "Deposit", "Available Balance",
+]
+
+[find]
+account = 'Account Number:,(\d+)'
+currency = '(?:Account Number:,\d+|Account Type:),([A-Z]{3}|One Account)'
+
+[columns]
+day = "Transaction Date"
+text = "Transaction Description"
+money_out = "Withdrawal"
+money_in = "Deposit"
+balance = "Available Balance"
+
+[read]
+day = "%d %b %Y"

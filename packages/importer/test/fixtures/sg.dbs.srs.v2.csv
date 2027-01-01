@@ -1,0 +1,14 @@
+SRS Transactions,
+Account,1111-222222-3-444,
+Date,20 Mar 2030
+,
+
+Your Max Contribution Amount, SGD 9000.00
+Total Contribution Made to Date, SGD 1000.00
+Balance Contribution Limit, SGD 8000.00
+Available Cash Balance, SGD 80.00
+
+
+Transaction Date,Transaction Code,Transaction ID,Currency Code,Transaction Amount,Transaction Type,Transaction Particulars 1,Transaction Partculars 2,Value Date
+"01 Mar 2030","CR","EX0000001","SGD","1000.00","Credit","CR-A/1","CONTRIBUTION","01 Mar 2030"
+"15 Mar 2030","DR","EX0000002","SGD","920.00","Debit","DR-A/1","BUY : SSB GX30040A 400401","15 Mar 2030"

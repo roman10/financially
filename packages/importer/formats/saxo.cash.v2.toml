@@ -1,0 +1,28 @@
+# Saxo Bank account statement, saved as XLSX. The first sheet has the currency and the balances, and
+# the second has the rows of saxo.cash.
+id = "saxo.cash.v2"
+bank = "Saxo"
+account = "Assets:Saxo"
+note = "This file says what shares cost and what they were sold for, but not how many there were. The report of your trades says that. If you haven’t imported it yet, download it from Saxo as an Excel file. The app then puts the two together."
+
+[match]
+header = [
+  "Account ID", "Posting Date", "Value Date", "Event", "Net Change", "Cash Balance", "Comment",
+]
+sheet_above = "Account Summary"
+contains = '^Account ID,Currency,Start Cash Balance,Credited,Debited,End Cash Balance,Account value'
+
+[find]
+currency = '^[^,]+,([A-Z]{3}),'
+opening_balance = '^[^,]+,[A-Z]{3},([^,]*),'
+balance = '^[^,]+,[A-Z]{3},[^,]*,[^,]*,[^,]*,([^,]*),'
+
+[columns]
+day = "Posting Date"
+text = ["Event", "Comment"]
+amount = "Net Change"
+balance = "Cash Balance"
+account = "Account ID"
+
+[read]
+day = "%d-%b-%Y"

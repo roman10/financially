@@ -1,0 +1,11 @@
+"Account Details For:","POSB Example Account 111-22222-3",,,,,,,
+"Statement as at:","20 Mar 2030",,,,,,,
+"",,,,,,,,
+"Available Balance:","SGD 450.75",,,,,,,
+"Ledger Balance:","SGD 500.75",,,,,,,
+"",,,,,,,,
+"Transaction Date","Transaction Code","Description","Transaction Ref1","Transaction Ref2","Transaction Ref3","Status","Debit Amount","Credit Amount"
+"20 Mar 2030","MST","EXAMPLE CAFE, SINGAPORE 18MAR 1111-2222 0001","EXAMPLE CAFE, SINGAPORE 18MAR","1111-2222","0001","Settled",3.2,""
+"19 Mar 2030","MST","INVENTED BOOKS SINGAPORE 19MAR 1111-2222 0002","INVENTED BOOKS SINGAPORE 19MAR","1111-2222","0002","Pending",50,""
+"11 Mar 2030","INT","  ","","","","Settled","",0.45
+"02 Mar 2030","ICT","PayNow Transfer 0000001 From: EXAMPLE PERSON OTHR Lunch","PayNow Transfer 0000001","From: EXAMPLE PERSON","OTHR Lunch","Settled","",75

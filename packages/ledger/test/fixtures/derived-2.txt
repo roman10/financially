@@ -1,0 +1,917 @@
+account Assets:Heron:9999
+  id 0000000000m7ewfqtbgv0hs5pr
+
+account Assets:Kestrel:1234
+  id 00000000005n7m26ac016fj0qh
+
+account Assets:Osprey:Dollars:5555
+  id 0000000000h6d4xagwjrw5vj5b
+
+account Assets:Osprey:Savings:9876
+  id 0000000000y9avtjx712xyg8dg
+
+account Assets:Tern
+  id 00000000003zbbe6gz2r04n5pt
+
+account Assets:Wren:Pension:5678
+  id 0000000000wcwztp6qvfhz8t1c
+
+account Liabilities:Wren:Loan:0000
+  id 0000000000amh92kys211txxn9
+
+account Liabilities:Wren:Loan:1111
+  id 00000000008ej6ascawh9m5w9h
+
+account Liabilities:Wren:Loan:2222
+  id 0000000000x0v3sa7cgbe1anw7
+
+account Liabilities:Wren:Loan:3333
+  id 0000000000wqcy4zx8ym4mby39
+
+account Liabilities:Wren:Loan:4444
+  id 0000000000vgpjab8jk71xb1ep
+
+2025-12-31 open 00000000000mgy8p4kkytcfqhm
+  account "Assets:In-Transit"
+  made true
+
+2025-12-31 open 000000000021p7mker1mhpf89m
+  account "Expenses:Fun"
+  made true
+
+2025-12-31 open 00000000006bnbxdty7sqpfyj1
+  account "Income:Vested-Shares"
+  made true
+
+2025-12-31 open 000000000085wf1rxk62dczgn6
+  account "Equity:Opening-Balances"
+  made true
+
+2025-12-31 open 0000000000cvryx6fgzn806q9c
+  account "Assets:Kestrel:1234"
+  made true
+
+2025-12-31 open 0000000000d3gz8pt48vdf7bsj
+  account "Expenses:To-Review"
+  made true
+
+2025-12-31 open 0000000000e3c4pqfxjxvc2gp9
+  account "Income:To-Review"
+  made true
+
+2025-12-31 open 0000000000e9rr2rx2hyxgzsbj
+  account "Expenses:Fees"
+  made true
+
+2025-12-31 open 0000000000fsmezcyy1eq6rc5r
+  account "Assets:Cash"
+  made true
+
+2025-12-31 open 0000000000g36ncgaaqrtpy8g1
+  account "Expenses:Eating-Out"
+  made true
+
+2025-12-31 open 0000000000gn05tkfgx1fyqj2m
+  account "Income:Salary"
+  made true
+
+2025-12-31 open 0000000000h18xkezsfg9ezj67
+  account "Assets:Elsewhere"
+  made true
+
+2025-12-31 open 0000000000j33ja7xy8k6wzt3a
+  account "Expenses:Loan-Interest"
+  made true
+
+2025-12-31 open 0000000000s9t9ncm59p05yshm
+  account "Expenses:Gifts"
+  made true
+
+2025-12-31 open 0000000000vptdzr0y3y4emapz
+  account "Expenses:Clothes"
+  made true
+
+2025-12-31 open 0000000000vq8k8ecb9h1v3wja
+  account "Income:Capital-Gains"
+  made true
+
+2025-12-31 open 0000000000vs3kgsczxyb838ya
+  account "Income:Dividends"
+  made true
+
+2025-12-31 open 0000000000z09b6c43bv2vmbkb
+  account "Assets:Elsewhere:Wren"
+  made true
+
+2025-12-31 pad 0000000000qmxfpeeg38334t54
+  account "Assets:Kestrel:1234"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-01 balance 01kdvdna00c245t4h4rhjckbjn
+  account "Assets:Kestrel:1234"
+  currency "SGD"
+  made true
+  number "5000.00"
+  tolerance "0"
+
+2026-01-04 open 0000000000zp1tv6kkdp38y29j
+  account "Assets:Heron:9999"
+  booking "FIFO"
+  made true
+
+2026-01-05 commodity 0000000000dpa2d479g0dwsbx3
+  currency "KITE"
+  made true
+  meta {"name":"Kite Works"}
+
+2026-01-05 transaction 01ke5q8600247deq8hwfq0tbx4
+  flag "*"
+  made true
+  match {"alone":{"day":"2026-01-05","flag":"!","meta":{"purchased":{"date":"2026-01-04"}},"narration":"LUNCH PLACE","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-12.50"},{"account":"Expenses:To-Review","currency":"SGD","number":"12.50"}],"type":"transaction"},"typed":"<Lunch with Noor>"}
+  meta {"purchased":{"date":"2026-01-04"}}
+  narration "LUNCH PLACE"
+  payee "Lunch with Noor"
+  postings
+    {"account":"Expenses:Eating-Out","currency":"SGD","number":"12.50"}
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-12.50"}
+  tags ["trip"]
+
+2026-01-05 transaction 01ke5q8600ba14c66n9psa0z8a
+  flag "*"
+  links ["transfer-0000000000426x8y2bj7b03gdh"]
+  made true
+  match {"alone":{"day":"2026-01-05","flag":"!","narration":"Buy","postings":[{"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"200.00"},"currency":"KITE","number":"5"},{"account":"Income:To-Review","currency":"SGD","number":"-1005.00"},{"account":"Expenses:Fees","currency":"SGD","number":"5.00"}],"type":"transaction"},"partner":"01ke89mx00qb9bnr7nh3b2zzje"}
+  narration "Buy"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"200.00"},"currency":"KITE","number":"5"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-1005.00"}
+    {"account":"Expenses:Fees","currency":"SGD","number":"5.00"}
+
+2026-01-06 transaction 01ke89mx00qb9bnr7nh3b2zzje
+  flag "*"
+  links ["transfer-0000000000426x8y2bj7b03gdh"]
+  made true
+  match {"alone":{"day":"2026-01-06","flag":"!","narration":"TRANSFER TO HERON","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-1005.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"1005.00"}],"type":"transaction"},"partner":"01ke5q8600ba14c66n9psa0z8a"}
+  narration "TRANSFER TO HERON"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-1005.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"1005.00"}
+
+2026-01-08 transaction 01kedeeb00vsfkgnyhpe7h9jg5
+  flag "*"
+  made true
+  narration "Buy"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"200.00"},"currency":"KITE","number":"0.25"}
+    {"account":"Assets:Heron:9999","currency":"SGD","number":"-55.00"}
+    {"account":"Expenses:Fees","currency":"SGD","number":"5.00"}
+
+2026-01-09 transaction 01keg0v2008pyjtnycbzg41q92
+  flag "!"
+  made true
+  meta {"reference":"B-1"}
+  narration "BUS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-3.20"}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"3.20"}
+
+2026-01-09 transaction 01keg0v200apt7ej46pga6vagg
+  flag "!"
+  made true
+  narration "BUS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-3.20"}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"3.20"}
+
+2026-01-12 open 0000000000hpy78znecbhrq255
+  account "Assets:Osprey:Savings:9876"
+  made true
+
+2026-01-12 pad 0000000000zfn7j5rnd66483da
+  account "Assets:Osprey:Savings:9876"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-12 transaction 01keqr1700d25sfaafvbqf07qk
+  flag "*"
+  links ["transfer-00000000007deb6wfvhhgzavjx"]
+  made true
+  match {"alone":{"day":"2026-01-12","flag":"!","narration":"TRANSFER OSPREY 55009876","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-250.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"250.00"}],"type":"transaction"},"partner":"01ketady007j1478hg50k2v197"}
+  narration "TRANSFER OSPREY 55009876"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-250.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"250.00"}
+
+2026-01-13 balance 01ketady00s6sa49eebge7bvhk
+  account "Assets:Osprey:Savings:9876"
+  currency "SGD"
+  made true
+  number "1000.00"
+  tolerance "0"
+
+2026-01-13 transaction 01ketady007j1478hg50k2v197
+  flag "*"
+  links ["transfer-00000000007deb6wfvhhgzavjx"]
+  made true
+  match {"alone":{"day":"2026-01-13","flag":"!","narration":"FROM KESTREL","postings":[{"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"250.00"},{"account":"Income:To-Review","currency":"SGD","number":"-250.00"}],"type":"transaction"},"partner":"01keqr1700d25sfaafvbqf07qk"}
+  narration "FROM KESTREL"
+  postings
+    {"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"250.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-250.00"}
+
+2026-01-15 transaction 01kezf7c004yrxa8xqxvyy96tq
+  flag "*"
+  made true
+  narration "Vested"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"220.00"},"currency":"KITE","number":"1"}
+    {"account":"Income:Vested-Shares","currency":"SGD","number":"-220.00"}
+
+2026-01-16 transaction 01kf21m300fkfhn4n5nh56rkf3
+  flag "*"
+  made true
+  narration "Dividend"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"220"},"currency":"KITE","number":"0.5"}
+    {"account":"Income:Dividends","currency":"SGD","number":"-110.0"}
+
+2026-01-20 transaction 01kfcb6z004by9690m4k1zcc0h
+  edit.flag ["*"]
+  edit.postings [[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-50.00"},{"account":"Expenses:Clothes","currency":"SGD","number":"50.00"}]]
+  flag "*"
+  made true
+  meta {"foreign":{"currency":"USD","number":"-37.00"}}
+  narration "CARD SHOP"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-50.00"}
+    {"account":"Expenses:Clothes","currency":"SGD","number":"50.00"}
+
+2026-01-22 transaction 0y9xv8kv00bz2mq1xhxbvcxegt
+  flag "!"
+  made true
+  narration "Sell"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD"},"currency":"KITE","number":"-2.5","price":{"currency":"SGD","number":"240.00"}}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"590.00"}
+    {"account":"Expenses:Fees","currency":"SGD","number":"10.00"}
+    {"account":"Income:Capital-Gains"}
+
+2026-01-23 transaction 01kfm2d4007awycmfgb02zbhcp
+  flag "!"
+  made true
+  narration "Buy"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","perUnit":"3.331"},"currency":"PLUME","number":"3"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-9.99"}
+
+2026-01-25 transaction 01kfs76j00bqdprhbk5ywnsx8q
+  edit.flag ["*"]
+  edit.postings [[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"4000.00"},{"account":"Income:Salary","currency":"SGD","number":"-4000.00"}]]
+  flag "*"
+  made true
+  narration "SALARY"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"4000.00"}
+    {"account":"Income:Salary","currency":"SGD","number":"-4000.00"}
+
+2026-01-30 open 00000000006vdxvgsnc3a8zmks
+  account "Assets:Wren:Pension:5678"
+  booking "FIFO"
+  made true
+
+2026-01-31 commodity 0000000000zvb72vystwvrtzca
+  currency "WREN-GROWTH"
+  made true
+  meta {"name":"GROWTH Fund"}
+
+2026-01-31 open 00000000009dy151ybesqpr33j
+  account "Liabilities:Wren:Loan:4444"
+  made true
+
+2026-01-31 open 0000000000q1ncqw9vnky0nbpj
+  account "Liabilities:Wren:Loan:2222"
+  made true
+
+2026-01-31 open 0000000000rxxz75dd64gvde8y
+  account "Liabilities:Wren:Loan:1111"
+  made true
+
+2026-01-31 open 0000000000yrykvqafmzsjjzmg
+  account "Liabilities:Wren:Loan:3333"
+  made true
+
+2026-01-31 open 0000000000zaj4wdcvtg7rd7gn
+  account "Liabilities:Wren:Loan:0000"
+  made true
+
+2026-01-31 pad 00000000003y5xg6zatcfwcwvg
+  account "Liabilities:Wren:Loan:1111"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-31 pad 00000000004abdj7rw0w52rbxm
+  account "Liabilities:Wren:Loan:2222"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-31 pad 00000000004xff5n9x17f6bmcj
+  account "Liabilities:Wren:Loan:0000"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-31 pad 00000000009ycme25z2703kba2
+  account "Liabilities:Wren:Loan:3333"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-31 pad 0000000000q0awbmy29e7wdhxv
+  account "Liabilities:Wren:Loan:4444"
+  from "Equity:Opening-Balances"
+  made true
+
+2026-01-31 price 01kg8njw00nh4vvf8z6wd4cq4g
+  currency "KITE"
+  made true
+  number "118.0"
+  quote "SGD"
+
+2026-01-31 price 01kg8njw00vz3zsb95m4xw7z55
+  currency "WREN-GROWTH"
+  made true
+  number "1.2345"
+  quote "SGD"
+
+2026-01-31 transaction 01kg8njw0019fh2hnv60qd14bm
+  flag "*"
+  made true
+  narration "100 GROWTH Fund from before"
+  postings
+    {"account":"Assets:Wren:Pension:5678","cost":{"currency":"SGD","total":"120.00"},"currency":"WREN-GROWTH","number":"100"}
+    {"account":"Equity:Opening-Balances","currency":"SGD","number":"-120.00"}
+
+2026-02-01 balance 01kgb7zk000k82kn9qnjqkc16j
+  account "Liabilities:Wren:Loan:4444"
+  currency "SGD"
+  made true
+  number "-100000.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00dx2njep1z34etyvh
+  account "Liabilities:Wren:Loan:3333"
+  currency "SGD"
+  made true
+  number "-100000.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00ec74wzg6fk494fmq
+  account "Liabilities:Wren:Loan:2222"
+  currency "SGD"
+  made true
+  number "-100000.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00hhdxar5vrb8dpqc9
+  account "Assets:Heron:9999"
+  currency "SGD"
+  made true
+  number "-55.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00nytxb4yzyrjxwkhf
+  account "Liabilities:Wren:Loan:0000"
+  currency "SGD"
+  made true
+  number "-400000.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00safs98eq1mztcmnx
+  account "Liabilities:Wren:Loan:1111"
+  currency "SGD"
+  made true
+  number "-100000.00"
+  tolerance "0"
+
+2026-02-01 balance 01kgb7zk00sgwjv0gtkan51k2y
+  account "Assets:Kestrel:1234"
+  currency "SGD"
+  made true
+  number "7676.10"
+  tolerance "0"
+
+2026-02-02 transaction 01kgdtca0025taqtc04njcabxj
+  edit.flag ["*"]
+  edit.postings [[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-3000.00"},{"account":"Liabilities:Wren:Loan:0000","currency":"SGD","number":"3000.00"}]]
+  flag "*"
+  made true
+  narration "LOAN PAYMENT 55000000"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-3000.00"}
+    {"account":"Liabilities:Wren:Loan:0000","currency":"SGD","number":"3000.00"}
+
+2026-02-10 balance 01kh2dj200jf7vgfgra88b4ea1
+  account "Assets:Osprey:Savings:9876"
+  currency "SGD"
+  made true
+  number "1250.00"
+  tolerance "0"
+
+2026-02-10 transaction 01kh2dj200vctdtm4v01g8nyd0
+  deleted true
+  edit.deleted [true]
+  flag "!"
+  made true
+  narration "CINEMA"
+  postings
+    {"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"-20.00"}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"20.00"}
+
+2026-02-12 transaction 01kh7jbg009tdh446sds7dp5x9
+  flag "*"
+  made true
+  narration "CONTRIBUTION"
+  postings
+    {"account":"Assets:Wren:Pension:5678","currency":"SGD","number":"-61.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"61.00"}
+
+2026-02-12 transaction 01kjgrq000tym6023b4fzkty7q
+  flag "*"
+  made true
+  narration "50 GROWTH Fund arrived"
+  postings
+    {"account":"Assets:Wren:Pension:5678","cost":{"currency":"SGD","total":"61.00"},"currency":"WREN-GROWTH","number":"50"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-61.00"}
+
+2026-02-14 transaction 01khcq4y00dbmza0kb5355dm6j
+  flag "*"
+  made true
+  match {"alone":{"day":"2026-02-14","flag":"!","narration":"FLOWERS","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-96.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"96.00"}],"type":"transaction"},"typed":"<Flowers>"}
+  meta {"purchased":{"date":"2026-02-13"}}
+  narration "FLOWERS"
+  payee "Flowers"
+  postings
+    {"account":"Expenses:Gifts","currency":"SGD","number":"96.00"}
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-96.00"}
+  tags ["trip"]
+
+2026-02-16 transaction 0000000000wfbsrkxbsx8vphpc
+  flag "*"
+  made true
+  meta {"investment":"split","new-units":{"number":"2"},"old-units":{"number":"1"}}
+  narration "Share split, 2 for 1"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-05","perUnit":"200.00"},"currency":"KITE","number":"-2.5"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-05","perUnit":"100.00"},"currency":"KITE","number":"5.0"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-08","perUnit":"200.00"},"currency":"KITE","number":"-0.25"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-08","perUnit":"100.00"},"currency":"KITE","number":"0.50"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"220.00"},"currency":"KITE","number":"-1"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"110"},"currency":"KITE","number":"2.00"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"220"},"currency":"KITE","number":"-0.5"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"110"},"currency":"KITE","number":"1.00"}
+
+2026-02-20 open 0000000000qyc6mb1gzw277080
+  account "Assets:Osprey:Dollars:5555"
+  made true
+
+2026-02-20 transaction 01khw5h800gsahtwctej5njzx0
+  flag "*"
+  links ["transfer-00000000007rhz3c88rpzsjs6z"]
+  made true
+  match {"alone":{"day":"2026-02-20","flag":"!","meta":{"foreign":{"currency":"USD","number":"74.00"}},"narration":"FX TO DOLLARS","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-100.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"100.00"}],"type":"transaction"},"partner":"01khyqxz00jh6bmqph4d7ajkz0"}
+  meta {"foreign":{"currency":"USD","number":"74.00"}}
+  narration "FX TO DOLLARS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-100.00"}
+    {"account":"Assets:In-Transit","currency":"USD","number":"74.00","price":{"currency":"SGD","number":"100.00","total":true}}
+
+2026-02-21 transaction 01khyqxz00jh6bmqph4d7ajkz0
+  flag "*"
+  links ["transfer-00000000007rhz3c88rpzsjs6z"]
+  made true
+  match {"alone":{"day":"2026-02-21","flag":"!","narration":"RECEIVED","postings":[{"account":"Assets:Osprey:Dollars:5555","currency":"USD","number":"74.00"},{"account":"Income:To-Review","currency":"USD","number":"-74.00"}],"type":"transaction"},"partner":"01khw5h800gsahtwctej5njzx0"}
+  narration "RECEIVED"
+  postings
+    {"account":"Assets:Osprey:Dollars:5555","currency":"USD","number":"74.00"}
+    {"account":"Assets:In-Transit","currency":"USD","number":"-74.00"}
+
+2026-02-24 transaction 01kj6f4400e3kdvdztjesnceqh
+  flag "*"
+  links ["transfer-0000000000qdzqb8ejpgbeqpre"]
+  made true
+  match {"alone":{"day":"2026-02-24","flag":"!","narration":"HERON PAYOUT","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"590.00"},{"account":"Income:To-Review","currency":"SGD","number":"-590.00"}],"type":"transaction"},"partner":"0ya0g7qj00g56j9b1g4kvpqvm7"}
+  narration "HERON PAYOUT"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"590.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-590.00"}
+
+2026-02-24 transaction 0ya0g7qj00g56j9b1g4kvpqvm7
+  flag "*"
+  links ["transfer-0000000000qdzqb8ejpgbeqpre"]
+  made true
+  match {"alone":{"day":"2026-02-24","flag":"!","narration":"Sell","postings":[{"account":"Assets:Heron:9999","cost":{"currency":"SGD"},"currency":"KITE","number":"-6","price":{"currency":"SGD","number":"100.00"}},{"account":"Expenses:To-Review","currency":"SGD","number":"590.00"},{"account":"Expenses:Fees","currency":"SGD","number":"10.00"},{"account":"Income:Capital-Gains"}],"type":"transaction"},"partner":"01kj6f4400e3kdvdztjesnceqh"}
+  narration "Sell"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD"},"currency":"KITE","number":"-6","price":{"currency":"SGD","number":"100.00"}}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"590.00"}
+    {"account":"Expenses:Fees","currency":"SGD","number":"10.00"}
+    {"account":"Income:Capital-Gains"}
+
+2026-02-28 commodity 00000000004ywxzfnz5c11gdc4
+  currency "WREN-CRUMB"
+  made true
+  meta {"name":"CRUMB Fund"}
+
+2026-02-28 commodity 00000000006bqnmajdehbpjs1f
+  currency "WREN-BONDS"
+  made true
+  meta {"name":"BONDS Fund"}
+
+2026-02-28 commodity 0000000000a5br67f9zgdz0mkj
+  currency "WREN-BONUS"
+  made true
+  meta {"name":"BONUS Fund"}
+
+2026-02-28 price 01kjgrq00047044eesg37ct8ch
+  currency "WREN-BONUS"
+  made true
+  number "10.00"
+  quote "SGD"
+
+2026-02-28 price 01kjgrq000fwfn1ntk2vzh3qxa
+  currency "WREN-BONDS"
+  made true
+  number "2.05"
+  quote "SGD"
+
+2026-02-28 price 01kjgrq000jggtzvqzms5014sq
+  currency "WREN-CRUMB"
+  made true
+  number "3.33"
+  quote "SGD"
+
+2026-02-28 price 01kjgrq000rpkrggc4skdqh3eb
+  currency "WREN-GROWTH"
+  made true
+  number "1.2667"
+  quote "SGD"
+
+2026-02-28 transaction 01kjgrq000d80xfjpgeke71aa3
+  flag "*"
+  interest true
+  made true
+  narration "Interest on the loan"
+  postings
+    {"account":"Expenses:Loan-Interest","currency":"SGD","number":"920.00"}
+    {"account":"Liabilities:Wren:Loan:1111","currency":"SGD","number":"-920.00"}
+
+2026-02-28 transaction 01kjgrq000f9azrhbh0e158q6a
+  flag "*"
+  interest true
+  made true
+  narration "Interest on the loan"
+  postings
+    {"account":"Expenses:Loan-Interest","currency":"SGD","number":"1150.00"}
+    {"account":"Liabilities:Wren:Loan:3333","currency":"SGD","number":"-1150.00"}
+
+2026-02-28 transaction 01kjgrq000gq08tzvcpre9v7y0
+  flag "*"
+  made true
+  narration "7 BONUS Fund arrived"
+  postings
+    {"account":"Assets:Wren:Pension:5678","cost":{"currency":"SGD","perUnit":"0"},"currency":"WREN-BONUS","number":"7"}
+
+2026-02-28 transaction 01kjgrq000ntgwzk7myk4fsk5s
+  flag "!"
+  made true
+  narration "20 BONDS Fund arrived"
+  postings
+    {"account":"Assets:Wren:Pension:5678","cost":{"currency":"SGD","total":"40.00"},"currency":"WREN-BONDS","number":"20"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-40.00"}
+
+2026-02-28 transaction 01kjgrq000s0wn4w01tqfsy0te
+  flag "*"
+  interest true
+  made true
+  narration "Interest on the loan"
+  postings
+    {"account":"Expenses:Loan-Interest","currency":"SGD","number":"1000.10"}
+    {"account":"Liabilities:Wren:Loan:0000","currency":"SGD","number":"-1000.10"}
+
+2026-02-28 transaction 01kjgrq000v69x7dkgh8a325n0
+  flag "!"
+  made true
+  narration "0.3 CRUMB Fund arrived"
+  postings
+    {"account":"Assets:Wren:Pension:5678","cost":{"currency":"SGD","total":"1.00"},"currency":"WREN-CRUMB","number":"0.3"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-1.00"}
+
+2026-03-01 balance 01kjkb3q0027cdh2c82evrwk18
+  account "Liabilities:Wren:Loan:2222"
+  currency "SGD"
+  made true
+  number "-100921.00"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q002fhys5vctephcc6b
+  account "Liabilities:Wren:Loan:1111"
+  currency "SGD"
+  made true
+  number "-100920.00"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q006pejz8bxnybrf4ns
+  account "Liabilities:Wren:Loan:3333"
+  currency "SGD"
+  made true
+  number "-151150.00"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q00cqh9zb21w4fk2kfr
+  account "Assets:Kestrel:1234"
+  currency "SGD"
+  made true
+  number "5070.10"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q00f9bfdhsb149nf1dt
+  account "Assets:Osprey:Savings:9876"
+  currency "SGD"
+  made true
+  number "1230.00"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q00hkaf2f1jykeskshj
+  account "Liabilities:Wren:Loan:4444"
+  currency "SGD"
+  made true
+  number "-151151.00"
+  tolerance "0"
+
+2026-03-01 balance 01kjkb3q00kmrasr8v5cqb36ed
+  account "Liabilities:Wren:Loan:0000"
+  currency "SGD"
+  made true
+  number "-398000.10"
+  tolerance "0"
+
+2026-03-01 transaction 01kjkb3q0008b8p93b94s8kvky
+  flag "!"
+  made true
+  narration "INTEREST"
+  postings
+    {"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"0.45"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-0.45"}
+
+2026-03-02 transaction 00000000002t61qex5m73m09wq
+  flag "*"
+  made true
+  meta {"investment":"spin-off"}
+  narration "1 TAIL given for 10 KITE"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"110"},"currency":"KITE","number":"-1.50"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"104.50"},"currency":"KITE","number":"1.50"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"55.00"},"currency":"TAIL","number":"0.15"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"110"},"currency":"KITE","number":"-1.00"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"104.50"},"currency":"KITE","number":"1.00"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"55.00"},"currency":"TAIL","number":"0.10"}
+
+2026-03-05 transaction 01kjxmpk00a2pq983e1qdzhpbd
+  flag "!"
+  made true
+  narration "FOUR DAYS TO 55009876"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-44.00"}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"44.00"}
+
+2026-03-05 transaction 01kjxmpk00mfgpzwmpnfgbsmay
+  flag "*"
+  links ["transfer-0000000000hreb3zkfp2q3t2vf"]
+  made true
+  match {"alone":{"day":"2026-03-05","flag":"!","narration":"THREE DAYS TO 55009876","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-33.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"33.00"}],"type":"transaction"},"partner":"01kk5bwr00ff7pdgwmzh8f6615"}
+  narration "THREE DAYS TO 55009876"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-33.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"33.00"}
+
+2026-03-08 transaction 01kk5bwr00ff7pdgwmzh8f6615
+  flag "*"
+  links ["transfer-0000000000hreb3zkfp2q3t2vf"]
+  made true
+  match {"alone":{"day":"2026-03-08","flag":"!","narration":"AFTER THREE","postings":[{"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"33.00"},{"account":"Income:To-Review","currency":"SGD","number":"-33.00"}],"type":"transaction"},"partner":"01kjxmpk00mfgpzwmpnfgbsmay"}
+  narration "AFTER THREE"
+  postings
+    {"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"33.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-33.00"}
+
+2026-03-09 balance 01kk7y9f007sgz04q8kf4x40pt
+  account "Assets:Osprey:Savings:9876"
+  currency "SGD"
+  made true
+  number "1263.45"
+  tolerance "0"
+
+2026-03-09 transaction 01kk7y9f00aphwfr9qts08wd50
+  flag "!"
+  made true
+  narration "AFTER FOUR"
+  postings
+    {"account":"Assets:Osprey:Savings:9876","currency":"SGD","number":"44.00"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-44.00"}
+
+2026-03-10 transaction 00000000005gadw2mhycrece49
+  flag "*"
+  made true
+  narration "Money from the merger of TAIL"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"0.50"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-0.50"}
+
+2026-03-10 transaction 0000000000xcj3txzwf5gpa6a7
+  flag "*"
+  made true
+  meta {"investment":"merger"}
+  narration "Merger, 1 CREST for 2 TAIL"
+  postings
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"55.00"},"currency":"TAIL","number":"-0.15"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-15","perUnit":"55.00"},"currency":"CREST","number":"0.075"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"55.00"},"currency":"TAIL","number":"-0.10"}
+    {"account":"Assets:Heron:9999","cost":{"currency":"SGD","day":"2026-01-16","perUnit":"55.00"},"currency":"CREST","number":"0.050"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"0.50"}
+    {"account":"Income:Capital-Gains","currency":"SGD","number":"6.37500"}
+
+2026-03-15 transaction 01kkqcns00cswr3tbzknmztvxq
+  flag "*"
+  made true
+  match {"alone":{"day":"2026-03-15","flag":"!","narration":"FIVE DAYS","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-15.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"15.00"}],"type":"transaction"},"typed":"<Five days before>"}
+  meta {"purchased":{"date":"2026-03-10"}}
+  narration "FIVE DAYS"
+  payee "Five days before"
+  postings
+    {"account":"Expenses:Fun","currency":"SGD","number":"15.00"}
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-15.00"}
+  tags ["trip"]
+
+2026-03-16 transaction 01kksz2g00qfpx8ghk9t6e2vzf
+  flag "!"
+  made true
+  narration "SIX DAYS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-16.00"}
+    {"account":"Expenses:To-Review","currency":"SGD","number":"16.00"}
+
+2026-03-20 transaction 01km48nc00w5g451c8y6e4f5zw
+  flag "*"
+  made true
+  match {"alone":{"day":"2026-03-20","flag":"!","narration":"DINNER PLACE","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-62.00"},{"account":"Expenses:To-Review","currency":"SGD","number":"62.00"}],"type":"transaction"},"typed":"<Dinner>"}
+  narration "DINNER PLACE"
+  payee "Dinner"
+  postings
+    {"account":"Expenses:Eating-Out","currency":"SGD","number":"62.00"}
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-62.00"}
+  tags ["trip"]
+
+2026-03-31 open 00000000001k89nt5w7qd27t46
+  account "Assets:Tern"
+  made true
+
+2026-04-01 transaction 01kn35e000kae3kw6vpg7zd1h4
+  flag "*"
+  made true
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-81.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"81.00"}
+
+2026-04-01 transaction 01kn35e000qsvk4f4jzntqxq7r
+  flag "*"
+  links ["transfer-0000000000rgcrrt1kksjd41mc"]
+  made true
+  match {"alone":{"day":"2026-04-01","flag":"*","narration":"PAYOUT","postings":[{"account":"Assets:Tern","currency":"SGD","number":"-71.00"},{"account":"Assets:Elsewhere","currency":"SGD","number":"71.00"}],"type":"transaction"},"partner":"01knn671009z3gdhszxwwrcgkp"}
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-71.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"71.00"}
+
+2026-04-08 transaction 01knn671009z3gdhszxwwrcgkp
+  flag "*"
+  links ["transfer-0000000000rgcrrt1kksjd41mc"]
+  made true
+  match {"alone":{"day":"2026-04-08","flag":"!","narration":"TERN SEVEN DAYS","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"71.00"},{"account":"Income:To-Review","currency":"SGD","number":"-71.00"}],"type":"transaction"},"partner":"01kn35e000qsvk4f4jzntqxq7r"}
+  narration "TERN SEVEN DAYS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"71.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-71.00"}
+
+2026-04-09 transaction 01knqrkr0090q6mkgcmxvsfy47
+  flag "!"
+  made true
+  narration "TERN EIGHT DAYS"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"81.00"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-81.00"}
+
+2026-04-20 transaction 01kpm2zn00s6zdmf70n9hf6bxx
+  flag "*"
+  made true
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-91.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"91.00"}
+
+2026-04-21 transaction 01kppncc0081w1wntf0rdpvq1e
+  flag "*"
+  made true
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-95.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"95.00"}
+
+2026-04-22 transaction 01kps7s300h1cc5xyqdd31evqg
+  flag "*"
+  made true
+  narration "PAYOUT FAILED"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"95.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"-95.00"}
+
+2026-04-28 transaction 01kq8p5d00gj1jb0wgpn5fcn7h
+  edit.flag ["*"]
+  edit.postings [[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"-27.00"},{"account":"Assets:Elsewhere:Wren","currency":"SGD","number":"27.00"}]]
+  flag "*"
+  made true
+  narration "TO WREN"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"-27.00"}
+    {"account":"Assets:Elsewhere:Wren","currency":"SGD","number":"27.00"}
+
+2026-05-01 transaction 01kqgdbj00p12jwgvr2qe5yrfs
+  flag "*"
+  made true
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-73.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"73.00"}
+
+2026-05-04 transaction 01kqr4hq001eeyhh030h4014rg
+  flag "*"
+  made true
+  narration "PAYOUT FAILED"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"73.00"}
+    {"account":"Assets:Elsewhere","currency":"SGD","number":"-73.00"}
+
+2026-05-05 transaction 01kqtpye00ky5qzy6y63v1763z
+  flag "*"
+  links ["transfer-0000000000hn561z7p86gewf0j"]
+  made true
+  match {"alone":{"day":"2026-05-05","flag":"*","narration":"PAYOUT","postings":[{"account":"Assets:Tern","currency":"SGD","number":"-73.00"},{"account":"Assets:Elsewhere","currency":"SGD","number":"73.00"}],"type":"transaction"},"partner":"01kqx9b5006gnjf212nz6m9k64"}
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"SGD","number":"-73.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"73.00"}
+
+2026-05-06 transaction 01kqx9b5006gnjf212nz6m9k64
+  flag "*"
+  links ["transfer-0000000000hn561z7p86gewf0j"]
+  made true
+  match {"alone":{"day":"2026-05-06","flag":"!","narration":"TERN SENT AGAIN","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"73.00"},{"account":"Income:To-Review","currency":"SGD","number":"-73.00"}],"type":"transaction"},"partner":"01kqtpye00ky5qzy6y63v1763z"}
+  narration "TERN SENT AGAIN"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"73.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-73.00"}
+
+2026-05-10 transaction 01kr7jy100epvmh7tm8ayb24n8
+  flag "*"
+  links ["transfer-00000000007z6a0smbxtfw9y57"]
+  made true
+  match {"alone":{"day":"2026-05-10","flag":"*","narration":"PAYOUT","postings":[{"account":"Assets:Tern","currency":"USD","number":"-100.00"},{"account":"Assets:Elsewhere","currency":"USD","number":"100.00"}],"type":"transaction"},"partner":"01krskq2006s5hz3j7pxs49c1q"}
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"USD","number":"-100.00"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"128.39","price":{"currency":"USD","number":"100.00","total":true}}
+
+2026-05-17 transaction 01krskq2006s5hz3j7pxs49c1q
+  flag "*"
+  links ["transfer-00000000007z6a0smbxtfw9y57"]
+  made true
+  match {"alone":{"day":"2026-05-17","flag":"!","narration":"TERN WITHIN FIVE PERCENT","postings":[{"account":"Assets:Kestrel:1234","currency":"SGD","number":"128.39"},{"account":"Income:To-Review","currency":"SGD","number":"-128.39"}],"type":"transaction"},"partner":"01kr7jy100epvmh7tm8ayb24n8"}
+  narration "TERN WITHIN FIVE PERCENT"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"128.39"}
+    {"account":"Assets:In-Transit","currency":"SGD","number":"-128.39"}
+
+2026-05-30 transaction 01ksv2wd00xd2hbavbjd8pgeq7
+  flag "*"
+  made true
+  narration "PAYOUT"
+  postings
+    {"account":"Assets:Tern","currency":"USD","number":"-100.00"}
+    {"account":"Assets:Elsewhere","currency":"USD","number":"100.00"}
+
+2026-06-02 transaction 01kt2t2j00d1g9rdr4zpx6vhhg
+  flag "!"
+  made true
+  narration "TERN BEYOND FIVE PERCENT"
+  postings
+    {"account":"Assets:Kestrel:1234","currency":"SGD","number":"128.37"}
+    {"account":"Income:To-Review","currency":"SGD","number":"-128.37"}

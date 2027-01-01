@@ -1,0 +1,33 @@
+# DBS and POSB accounts, each file about one currency: "Transaction History" saved as CSV from
+# digibank, as it has been since the end of 2026.
+id = "sg.dbs.account.v3"
+bank = "DBS"
+account = "Assets:DBS"
+
+[match]
+header = [
+  "Transaction Date", "Value Date", "Statement Code", "Description", "Supplementary Code",
+  "Supplementary Code Description", "Client Reference", "Additional Reference", "Status",
+  "Currency", "Debit Amount", "Credit Amount",
+]
+
+[find]
+account = '^Account Details For:,.*?([\d-]{9,}),*$'
+currency = 'Currency:, *([A-Z]{3}) - '
+balance = 'Ledger Balance:,(?:[A-Z]{3} )?(-?[\d,]*\d(\.\d+)?)'
+# The day of the download, not of the newest row.
+balance_day = 'Statement as at:, *(\d+ \w+ \d+)'
+
+[columns]
+day = "Transaction Date"
+# The second one has the supplementary code and both references in it, but is empty for interest. The
+# first one says what the statement code stands for.
+text = ["Supplementary Code Description", "Description"]
+money_out = "Debit Amount"
+money_in = "Credit Amount"
+
+[expect]
+"Status" = ["Settled"]
+
+[read]
+day = "%d %b %Y"

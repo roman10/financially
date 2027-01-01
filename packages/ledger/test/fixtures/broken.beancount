@@ -1,0 +1,42 @@
+; Mistakes of every kind, each between entries that are fine. Invented data.
+option "title" "Broken"
+optoin "title" "Misspelt"
+2026-01-01 open Assets:Cash
+2026-01-01 open Assets:Bank SGD,
+2026-01-01 open Expenses:Food
+2026-01-02 * "Good 1"
+
+; A posting that makes no sense
+2026-01-03 * "Bad"
+  Assets:Cash  -5.00 SGD
+  this is not an account
+  Expenses:Food
+2026-01-03 * "Good 2"
+  Assets:Cash  -5.00 SGD
+  Expenses:Food
+
+2026-02-30 * "No such day"
+  Assets:Cash  -5.00 SGD
+  Expenses:Food
+2026-01-04 * "Good 3"
+
+2026-01-05 * "Cut in two by a blank line"
+  Assets:Cash  -5.00 SGD
+
+  Expenses:Food  5.00 SGD
+2026-01-05 * "Good 4"
+
+2026-01-06 * "No closing quote
+  Assets:Cash  -5.00 SGD
+  Expenses:Food
+2026-01-06 * "Good 5"
+  text: "closed"
+
+2026-01-07 balance Assets:Cash ten SGD
+2026-01-07 * "Good 6"
+just some words
+  and more of them
+2026-01-08 * "Good 7"
+2026-01-09 frobnicate Assets:Cash "whatever this is"
+  detail: "kept"
+2026-01-09 * "Good 8"

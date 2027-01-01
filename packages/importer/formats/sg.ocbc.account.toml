@@ -1,0 +1,30 @@
+# OCBC current and savings accounts: "Transaction History" saved as CSV from online banking.
+# The first line of a row's text shares a line with its day, and the rest can be on lines below it.
+id = "sg.ocbc.account"
+bank = "OCBC"
+account = "Assets:OCBC"
+currency = "SGD"
+
+[match]
+header = [
+  "Transaction date", "Value date", "Description", "Withdrawals (SGD)", "Deposits (SGD)",
+]
+
+[find]
+account = '^Account details for:,.*?([\d-]{9,}),*$'
+# There is no "balance_day", because the file doesn't give one. The balance is from the moment of
+# the download, which can be weeks after the newest row. The app finds the opening balance once three
+# files or more agree on it.
+balance = 'Ledger Balance,(-?[\d,]*\d(\.\d+)?)'
+
+[columns]
+day = "Transaction date"
+text = "Description"
+money_out = "Withdrawals (SGD)"
+money_in = "Deposits (SGD)"
+
+[read]
+day = "%d/%m/%Y"
+
+[continued]
+text = "Description"

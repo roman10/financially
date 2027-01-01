@@ -1,0 +1,37 @@
+# UOB credit card history, saved from online banking as XLS. It covers several statements, newest
+# first, and what came after the last one. Purchases are positive. The rows of each statement start
+# with a line that has the balance of the statement before.
+#
+# The balance above the table is that of the newest statement on the day of the download, whichever
+# days the file covers, so it isn't used.
+id = "sg.uob.card.history"
+bank = "UOB"
+account = "Liabilities:UOB:Card"
+
+[match]
+header = [
+  "Transaction Date", "Posting Date", "Description", "Foreign Currency Type",
+  "Transaction Amount(Foreign)", "Local Currency Type", "Transaction Amount(Local)",
+]
+contains = 'Statement Date:,\d+ \w+ \d+ To '
+
+[find]
+account = 'Account Number:,(\d+)'
+currency = 'Statement Balance:,-?[\d,.]+,([A-Z]{3})'
+
+[columns]
+day = "Posting Date"
+purchased = "Transaction Date"
+text = "Description"
+amount = "Transaction Amount(Local)"
+foreign_amount = "Transaction Amount(Foreign)"
+foreign_currency = "Foreign Currency Type"
+
+[read]
+day = "%d %b %Y"
+owed_is_positive = true
+
+[rows]
+opening_balance = '^,,Previous Balance,'
+# A purchase without a posting day.
+pending = ['^\d+ \w+ \d+,,']

@@ -1,0 +1,40 @@
+# OCBC credit card statements, the PDFs. Purchases are positive, and a payment is in brackets. They
+# have only the day of each purchase, as the bank's CSV files do.
+id = "sg.ocbc.card.statement"
+bank = "OCBC"
+account = "Liabilities:OCBC:Card"
+currency = "SGD"
+
+[match]
+header = ["TRANSACTION DATE", "DESCRIPTION", "AMOUNT (SGD)"]
+
+[pdf]
+end = 'PAGE \d+ OF \d+$'
+page = 'PAGE (\d+) OF (\d+)$'
+
+[find]
+# In the table, where the rows have a day, the name on the card is before its number.
+account = '^[^,\d][^,]*,(\d{4}-\d{4}-\d{4}-\d{4}),$'
+balance_day = '^(\d\d-\d\d-\d{4}),\d\d-\d\d-\d{4},S\$'
+
+[columns]
+day = "TRANSACTION DATE"
+text = "DESCRIPTION"
+amount = "AMOUNT (SGD)"
+
+[read]
+day = "%d/%m"
+balance_day = "%d-%m-%Y"
+minus = "()"
+owed_is_positive = true
+
+[rows]
+# The name of the card, and the name on it with its number.
+skip = ['^[A-Z][^,]*,,$', '^[^,\d][^,]*,\d{4}-\d{4}-\d{4}-\d{4},$']
+opening_balance = '^,?LAST MONTH.S BALANCE,'
+closing_balance = '^,?SUBTOTAL,'
+# The bank can post a purchase days later, on the next statement.
+days_overlap = true
+
+[continued]
+text = "DESCRIPTION"

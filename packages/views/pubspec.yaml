@@ -1,0 +1,18 @@
+name: views
+description: What each screen of Pursefolk shows, worked out from the ledger. No Flutter.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  agents: ^0.1.0
+  importer: ^0.1.0
+  ledger: ^0.1.0
+  path: ^1.9.1
+  prices: ^0.1.0
+  pdf_text: ^0.1.0
+  sodium: ^4.0.4
+  sync: ^0.1.0
+dev_dependencies:
+  test: ^1.31.0

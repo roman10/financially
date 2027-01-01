@@ -1,0 +1,13 @@
+name: ledger
+description: Double-entry ledger core for Pursefolk. SQLite storage, Beancount in and out.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  crypto: ^3.0.7
+  path: ^1.9.1
+  sqlite3: ^3.5.2
+dev_dependencies:
+  test: ^1.31.0

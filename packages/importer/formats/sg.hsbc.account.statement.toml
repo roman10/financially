@@ -1,0 +1,46 @@
+# HSBC Singapore composite statements, the PDFs. One is about all accounts of a customer. The amount
+# of a row, and the balance after it, are on the last of its lines.
+id = "sg.hsbc.account.statement"
+bank = "HSBC"
+
+[match]
+header = ["Date", "Transaction Details", "Deposits", "Withdrawals", "Balance (DR=Debit)"]
+contains = '^Composite Statement$'
+
+[pdf]
+end = '^BALANCE CARRIED FORWARD,'
+
+# The CSV files don't have the number of the account, and the account has to be the same.
+[[accounts]]
+above = '^EVERYDAY GLOBAL ACC,[\d-]+$'
+account = "Assets:HSBC"
+
+[[accounts]]
+above = '^HOME LOAN,([\d-]+)$'
+account = "Liabilities:HSBC:Loan"
+
+[find]
+# In the second line of the header.
+currency = '^,,,,([A-Z]{3})$'
+balance_day = '(?:^|,)Statement Date,(\d\d[A-Z]{3}\d{4})$'
+
+[columns]
+day = "Date"
+text = "Transaction Details"
+money_in = "Deposits"
+money_out = "Withdrawals"
+balance = "Balance (DR=Debit)"
+
+[read]
+day = "%d%b%Y"
+minus = "DR"
+
+[rows]
+# A page can end in the middle of a row.
+skip = ['^,,,,[A-Z]{3}$', '^,BALANCE BROUGHT FORWARD,']
+opening_balance = '^(,OPENING BALANCE|\d+\w+\d{4},BALANCE BROUGHT FORWARD),'
+closing_balance = '^,CLOSING BALANCE,'
+
+[continued]
+text = "Transaction Details"
+amount = true

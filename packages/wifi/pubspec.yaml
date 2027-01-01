@@ -1,0 +1,22 @@
+name: wifi
+description: Pairs devices by QR code, and syncs them over the local network.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  flutter:
+    sdk: flutter
+  paired_store:
+    git:
+      url: https://github.com/roman10/paired_store.git
+      ref: 4b4157006751b7ff4c3b1ed6cef28efc50db704b
+  path: ^1.9.1
+  sodium: ^4.0.4
+  sync: ^0.1.0
+dev_dependencies:
+  crypto: ^3.0.7
+  flutter_test:
+    sdk: flutter
+  ledger: ^0.1.0

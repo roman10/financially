@@ -1,0 +1,37 @@
+# Airwallex account statement, the PDF. Each file is about one currency, and every row has the balance
+# after it. The files of all currencies can have the same account number.
+id = "airwallex.statement"
+bank = "Airwallex"
+account = "Assets:Airwallex"
+
+[match]
+header = ["Date", "Details", "Credit", "Debit", "Balance"]
+contains = '\bairwallex\.com$'
+
+[pdf]
+end = '^Page \d+ of \d+$'
+page = '^Page (\d+) of (\d+)$'
+
+[find]
+account = '(?:^|,)Account number: ([\d-]+)$'
+currency = '^([A-Z]{3}) Account Activity'
+balance_day = '^Ending balance on (\w+ \d+ \d+),'
+
+[columns]
+day = "Date"
+text = "Details"
+money_in = "Credit"
+money_out = "Debit"
+balance = "Balance"
+
+# “Conversion Buy SGD 130.00 1 USD = 1.300000 SGD” on the side that paid, and “Conversion Sell USD ...” on
+# the other. Each names what the other one has.
+[foreign]
+pattern = '^Conversion (?:Buy|Sell) ([A-Z]{3}) (\d[\d,]*(?:\.\d+)?)(?: |$)'
+
+[read]
+day = "%b %d %Y"
+
+[rows]
+opening_balance = '^,Starting balance,'
+closing_balance = '^,Ending balance,'

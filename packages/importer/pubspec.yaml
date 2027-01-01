@@ -1,0 +1,16 @@
+name: importer
+description: Reads bank files into statements. Each bank's layout is a small format file.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  crypto: ^3.0.7
+  ledger: ^0.1.0
+  path: ^1.9.1
+  pdf_text: ^0.1.0
+  picture_text: ^0.1.0
+  toml: ^0.18.0
+dev_dependencies:
+  test: ^1.31.0

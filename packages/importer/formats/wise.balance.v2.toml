@@ -1,0 +1,36 @@
+# Wise balance statement, saved as CSV, with the columns it has had since the end of 2026. Each file is
+# about one currency, and every row has the balance after it. Accounts with investments have more
+# columns after these.
+#
+# In the older layout, a fee had a row of its own. Here it's part of the amount of the row it is for.
+id = "wise.balance.v2"
+bank = "Wise"
+account = "Assets:Wise"
+
+[match]
+header = [
+  "TransferWise ID", "Date", "Date Time", "Amount", "Currency", "Description", "Payment Reference",
+  "Running Balance", "Exchange From", "Exchange To", "Exchange Rate", "Payer Name", "Payee Name",
+  "Payee Account Number", "Merchant", "Card Last Four Digits", "Card Holder Full Name",
+  "Attachment", "Note", "Total fees", "Exchange To Amount", "Transaction Type",
+  "Transaction Details Type",
+]
+more_columns = true
+
+[columns]
+day = "Date"
+text = ["Description", "Payment Reference", "Merchant", "Note"]
+reference = "TransferWise ID"
+amount = "Amount"
+balance = "Running Balance"
+currency = "Currency"
+foreign_amount = "Exchange To Amount"
+foreign_currency = "Exchange To"
+
+[fee]
+column = "Total fees"
+# A card refund names the fee of the purchase, which isn't paid back.
+unless = [',CREDIT,CARD(,|$)']
+
+[read]
+day = "%d-%m-%Y"

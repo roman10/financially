@@ -1,0 +1,28 @@
+# Morgan Stanley StockPlan Connect: the "Withdrawal Wire Report", saved as CSV. It has the money of
+# each sale on its way to the bank a day later, with the order number and the amount of the sale.
+#
+# A sale is read with its money, so these rows would count it twice.
+id = "us.morgan-stanley.wires"
+bank = "Morgan Stanley"
+account = "Assets:MorganStanley"
+currency = "USD"
+not_needed = "This report only shows the money of sales being sent to your bank. The sales are in the Withdrawals Report, so import that one."
+
+[match]
+header = [
+  "Date", "Order Number", "Symbol", "Type", "Order Status", "Price", "Quantity",
+  "Net Cash Proceeds", "Net Share Proceeds", "Tax Payment Method",
+]
+
+[columns]
+day = "Date"
+text = ["Type", "Symbol"]
+reference = "Order Number"
+amount = "Net Cash Proceeds"
+
+[read]
+day = "%d-%b-%Y"
+
+[expect]
+"Type" = ["Wire"]
+"Order Status" = ["Complete"]

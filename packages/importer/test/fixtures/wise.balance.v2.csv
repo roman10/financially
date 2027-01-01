@@ -1,0 +1,7 @@
+TransferWise ID,Date,Date Time,Amount,Currency,Description,Payment Reference,Running Balance,Exchange From,Exchange To,Exchange Rate,Payer Name,Payee Name,Payee Account Number,Merchant,Card Last Four Digits,Card Holder Full Name,Attachment,Note,Total fees,Exchange To Amount,Transaction Type,Transaction Details Type,Asset Base Currency Unit Price Amount-0,Traded Units-0
+ACCRUAL_CHECKOUT-invoice-5,05-04-2030,05-04-2030 09:30:00.000,-0.30,SGD,SGD Assets service fee,,199.10,,,,,,,,,,,,0.00,,DEBIT,ACCRUAL_CHARGE,,0.01
+CARD-3,03-04-2030,03-04-2030 09:30:00.000,10.00,SGD,Card transaction of 6.80 EUR issued by Example Cafe,,199.40,SGD,EUR,0.68,,,,Example Cafe,,,,,0.10,6.80,CREDIT,CARD,,
+TRANSFER-4,02-04-2030,02-04-2030 09:30:00.000,49.50,SGD,Received money from EXAMPLE PERSON,For books,189.40,,,,EXAMPLE PERSON,,,,,,,,0.50,,CREDIT,DEPOSIT,,
+CARD-3,28-03-2030,28-03-2030 09:30:00.000,-10.10,SGD,Card transaction of 6.80 EUR issued by Example Cafe,,139.90,SGD,EUR,0.68,,,,Example Cafe,,,,"a coffee, and cake",0.10,6.80,DEBIT,CARD,,
+BALANCE-2,12-03-2030,12-03-2030 09:30:00.000,-50.00,SGD,Converted 50.00 SGD to 37.00 USD,,150.00,SGD,USD,0.74,,,,,,,,,0.00,37.00,DEBIT,CONVERSION,,
+TRANSFER-1,02-03-2030,02-03-2030 09:30:00.000,200.00,SGD,Received money from EXAMPLE PERSON,For lunch,200.00,,,,EXAMPLE PERSON,,,,,,,,0.00,,CREDIT,DEPOSIT,,

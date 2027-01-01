@@ -1,0 +1,47 @@
+# Stripe's balance history, saved as CSV. One file has the rows of every currency. It has no balance.
+#
+# An amount that a customer paid has Stripe's fee taken off in "Net", so the fee is a row of its own.
+id = "stripe.balance"
+bank = "Stripe"
+account = "Assets:Stripe"
+
+[match]
+header = [
+  "id", "Type", "Source", "Amount", "Fee", "Net", "Currency", "Created (UTC)", "Available On (UTC)",
+]
+
+[columns]
+day = "Created (UTC)"
+text = "Type"
+reference = "id"
+amount = "Net"
+currency = "Currency"
+
+[fee]
+column = "Fee"
+# The fee of a fee is its tax, and one below zero was given back. Both stay part of their row.
+unless = ['^[^,]*,(stripe_fee|stripe_fx_fee|tax_fee),', '^([^,]*,){4}-']
+
+[own_money]
+# What Stripe pays out to a bank, what comes back if that fails, and what is put in from there.
+rows = ['^[^,]*,(payout|payout_cancel|payout_failure|topup|topup_reversal),']
+
+[words]
+adjustment = "Adjustment by Stripe"
+charge = "Card payment"
+payment = "Payment"
+payment_failure_refund = "Payment that failed"
+payment_refund = "Refund"
+payout = "Payout to your bank"
+payout_cancel = "Payout that was cancelled"
+payout_failure = "Payout that failed"
+refund = "Refund"
+refund_failure = "Refund that failed"
+stripe_fee = "Stripe fee"
+stripe_fx_fee = "Stripe fee for changing money"
+tax_fee = "Tax on Stripe fee"
+topup = "Top-up from your bank"
+topup_reversal = "Top-up that was taken back"
+
+[read]
+day = "%Y-%m-%d %t"

@@ -1,0 +1,13 @@
+Account Details For:,DBS Example Account 111-222222-5,,,,,,,,,,
+Statement as at:,20 Mar 2030,,,,,,,,,,
+,,,,,,,,,,,
+Currency:,SGD - Singapore Dollar,,,,,,,,,,
+,,,,,,,,,,,
+Available Balance:,SGD 450.75,,,,,,,,,,
+Ledger Balance:,SGD 500.75,,,,,,,,,,
+,,,,,,,,,,,
+Transaction Date,Value Date,Statement Code,Description,Supplementary Code,Supplementary Code Description,Client Reference,Additional Reference,Status,Currency,Debit Amount,Credit Amount
+20 Mar 2030,,POS,EXAMPLE CAFE SINGAPORE 18MAR 1111-2222,EXAMPLE CAFE SINGAPORE,Card Transaction,18MAR,1111-2222,Settled,SGD,3.20,""
+19 Mar 2030,,POS,INVENTED BOOKS SINGAPORE 19MAR 1111-2222,INVENTED BOOKS SINGAPORE,Card Transaction,19MAR,1111-2222,Pending,SGD,50.00,""
+11 Mar 2030,,INT,   , ,Interest Earned,,,Settled,SGD,"",0.45
+02 Mar 2030,,ICT,PayNow Transfer 0000001 From: EXAMPLE PERSON Lunch ,PayNow Transfer 0000001,FAST Payment,From: EXAMPLE PERSON,Lunch,Settled,SGD,"",75

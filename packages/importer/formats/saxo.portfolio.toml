@@ -1,0 +1,36 @@
+# Saxo Bank portfolio report, the PDF. Only its list of holdings is read: how many shares there are and
+# what they are worth. The rows for the money and the trades are in files of their own.
+id = "saxo.portfolio"
+bank = "Saxo"
+account = "Assets:Saxo"
+
+[match]
+contains = '^Holdings, [A-Z]{3}$'
+
+[pdf]
+end = '^(Total,|Page \d+ of \d+)'
+page = 'Page (\d+) of (\d+)'
+# The name of a share goes on above and below the line with its numbers.
+centred = true
+
+[holdings]
+header_lines = 3
+header = [
+  "Instrument", "Instrument currency", "Quantity", "Conversion Rate", "Open price", "Current price",
+  "% Price change", "Unrealized P/L", "Market Value", "Market Value %",
+]
+name = 1
+commodity = '\(ISIN: ?([A-Z]{2}[A-Z0-9]{9}\d)\)$'
+units = "Quantity"
+closing = "Market Value"
+# What each kind of investment is worth in the summary.
+total = '^(?!Cash,|Total Accruals,|Grand Total,)[A-Z][\w &-]*,(?:-|-?[\d,]+\.\d\d),(-?[\d,]+\.\d\d),-?[\d.]+ %$'
+
+[find]
+# A report about several accounts doesn't say which one has what, so it isn't read.
+account = 'Account\(s\): (\w+/\w+),Generated at:'
+currency = '^Holdings, ([A-Z]{3})$'
+balance_day = '^(\d\d-[A-Z][a-z]{2}-\d{4})$'
+
+[read]
+day = "%d-%b-%Y"

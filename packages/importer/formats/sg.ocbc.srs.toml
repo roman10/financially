@@ -1,0 +1,20 @@
+# OCBC Supplementary Retirement Scheme account, saved as CSV from online banking. No balance.
+id = "sg.ocbc.srs"
+bank = "OCBC"
+account = "Assets:OCBC:SRS"
+currency = "SGD"
+
+[match]
+header = ["Date", "Details", "Withdrawals (SGD)", "Deposits (SGD)"]
+
+[find]
+account = 'SRS Account ([\d -]+)'
+
+[columns]
+day = "Date"
+text = "Details"
+money_out = "Withdrawals (SGD)"
+money_in = "Deposits (SGD)"
+
+[read]
+day = "%d %b %Y"

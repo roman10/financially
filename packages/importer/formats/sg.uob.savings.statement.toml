@@ -1,0 +1,38 @@
+# UOB current and savings account statements, the PDFs. Every row has the balance after it.
+id = "sg.uob.savings.statement"
+bank = "UOB"
+account = "Assets:UOB"
+currency = "SGD"
+
+[match]
+header = ["Date", "Description", "Withdrawals", "Deposits", "Balance"]
+contains = '^United Overseas Bank Limited'
+
+[pdf]
+# A page can have a line to cut along between the table and the small print.
+end = '^(-+ ?End of Transaction Details|-{20}|Please note that you)'
+
+[find]
+account = '^One Account,(\d{3}-\d{3}-\d{3}-\d)(?: |$)'
+balance_day = '^Period: \d+ \w+ \d+ to (\d+ \w+ \d+)$'
+
+[columns]
+day = "Date"
+text = "Description"
+money_out = "Withdrawals"
+money_in = "Deposits"
+balance = "Balance"
+
+[read]
+day = "%d %b"
+balance_day = "%d %b %Y"
+
+[rows]
+# The second line of the header has the currency.
+skip = ['^,,SGD,SGD,SGD$']
+opening_balance = '^\d+ \w+,BALANCE B/F,'
+# With a number, because a text can have a line that is only "Total".
+closing_balance = '^,Total,.*\d$'
+
+[continued]
+text = "Description"

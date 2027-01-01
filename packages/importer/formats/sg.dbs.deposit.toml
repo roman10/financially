@@ -1,0 +1,37 @@
+# Statements of a POSB Child Development Account, the PDFs. One is about a calendar year.
+id = "sg.dbs.deposit"
+bank = "DBS"
+account = "Assets:DBS"
+currency = "SGD"
+
+[match]
+header = ["Date", "Details of Transactions", "Withdrawal($)", "Deposit($)", "Balance($)"]
+contains = '^Details of Your '
+
+[pdf]
+end = '^(?:Total Interest Earned in a Year|Message For You)'
+page = '^Page (\d+) of (\d+)$'
+
+[find]
+account = '^Details of Your .*,Account No\.: (\d[\d-]+)$'
+balance_day = '^As at (\d+ \w+ \d+)$'
+
+[columns]
+day = "Date"
+text = "Details of Transactions"
+money_out = "Withdrawal($)"
+money_in = "Deposit($)"
+balance = "Balance($)"
+
+[read]
+day = "%d %b"
+ends_on_balance_day = true
+balance_day = "%d %b %Y"
+
+[rows]
+opening_balance = '^,Balance Brought Forward,'
+closing_balance = '^,Balance Carried Forward,'
+skip = ['^,Total,']
+
+[continued]
+text = "Details of Transactions"

@@ -1,0 +1,35 @@
+# UOB credit card statements, saved from online banking. Purchases are positive. The first line of
+# the table is the balance of the statement before.
+id = "sg.uob.card"
+bank = "UOB"
+account = "Liabilities:UOB:Card"
+
+[match]
+header = [
+  "Transaction Date", "Posting Date", "Description", "Foreign Currency Type",
+  "Transaction Amount(Foreign)", "Local Currency Type", "Transaction Amount(Local)",
+]
+# Files about more than one statement have two days there.
+contains = 'Statement Date:,\d+ \w+ \d+(,|$)'
+
+[find]
+account = 'Account Number:,(\d+)'
+currency = '(?:Account Number:,\d+|Statement Balance:,-?[\d,.]+),([A-Z]{3})'
+balance = 'Statement Balance:,(-?[\d,]*\d(\.\d+)?)'
+# A row posted on this day can be on this statement or on the next one.
+balance_day = 'Statement Date:,(\d+ \w+ \d+)'
+
+[columns]
+day = "Posting Date"
+purchased = "Transaction Date"
+text = "Description"
+amount = "Transaction Amount(Local)"
+foreign_amount = "Transaction Amount(Foreign)"
+foreign_currency = "Foreign Currency Type"
+
+[read]
+day = "%d %b %Y"
+owed_is_positive = true
+
+[rows]
+opening_balance = '^,,Previous Balance,'

@@ -1,0 +1,4 @@
+Execution Date,Order Number,Plan,Type,Order Status,Price,Quantity,Net Amount,Net Share Proceeds,Tax Payment Method
+05-Mar-2030,EXAMPLE1,EXA Units,Dividend,Complete,$10.00,-0.50,$4.99,0,N/A
+20-Mar-2030,EXAMPLE2,EXA Units,Sale,Complete,"$1,012.00",-3.00,"$3,035.95",0,N/A
+Please note that any Example share sales, on or prior to March 10, 2030 are in units from before the split.

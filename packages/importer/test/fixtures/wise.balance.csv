@@ -1,0 +1,5 @@
+"TransferWise ID",Date,Amount,Currency,Description,"Payment Reference","Running Balance","Exchange From","Exchange To","Exchange Rate","Payer Name","Payee Name","Payee Account Number",Merchant,"Card Last Four Digits","Card Holder Full Name",Attachment,Note,"Total fees","Exchange To Amount","Asset Base Currency Unit Price Amount-0","Traded Units-0"
+FEE-CARD-3,28-03-2030,-0.10,SGD,"Wise Charges for: CARD-3",,139.90,,,,,Wise,,,,,,,0,,,
+CARD-3,28-03-2030,-10.00,SGD,"Card transaction of EUR issued by Example Cafe",,140.00,SGD,EUR,0.68,,,,"Example Cafe",0000,"EXAMPLE PERSON",,"a coffee, and cake",0.10,6.80,,
+BALANCE-2,12-03-2030,-50.00,SGD,"Converted SGD to USD",,150.00,SGD,USD,0.74,,,,,,,,,0.20,37.00,,
+TRANSFER-1,02-03-2030,200.00,SGD,"Received money from EXAMPLE PERSON","For lunch",200.00,,,,"EXAMPLE PERSON",,,,,,,,0.00,,,

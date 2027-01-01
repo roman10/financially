@@ -1,0 +1,39 @@
+# UOB home loan statements, on paper. Every row has the balance after it, with DR behind it if that is
+# owed. One file can have the statements of several months.
+id = "sg.uob.loan.statement"
+bank = "UOB"
+account = "Liabilities:UOB:Loan"
+currency = "SGD"
+
+[match]
+header = ["Date", "Description", "Debit", "Credit", "Outstanding Balance"]
+contains = '^United ?Overseas ?Bank'
+
+[pdf]
+# Below the rows is a number, or what they come to on the last page of a month.
+end = '^(\d{4,}$|TOTAL\b|Please note)'
+# A mark on the paper can close the gap between two columns.
+close_columns = true
+
+[find]
+# The name and the address are to the left of it.
+account = '(?:^|,)ACCOUNT ?NO\.?[ ,:]*(\d+-\d+)(?:,|$)'
+
+[columns]
+day = "Date"
+text = "Description"
+money_out = "Debit"
+money_in = "Credit"
+balance = "Outstanding Balance"
+
+[read]
+day = "%d%b%y"
+minus = "DR"
+plus = "CR"
+
+[rows]
+# On every page.
+opening_balance = '^[^,]*,BALANCE ?B/F,'
+# When the loan is paid off with too much, the balance leaves that out at once. Two rows at the end then
+# say that it was set aside and paid back.
+not_in_balance = '^[^,]*,#? ?(Credit|CREDIT|CR|DR) ?(Advance|ADVANCE) ?(Payment|PAYMENT)'

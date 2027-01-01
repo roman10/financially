@@ -1,0 +1,11 @@
+Generated on 31-03-2030 09:00 SGT
+Date,Account,Code,Name,Action,Quantity,Price,Nett amount,Contract/Reference,
+"28/03/2030","CDP","5EX","INVENTED REIT","Sell","500","2.00000","990.00","0000000003",
+,1234567,SGX,Stock,,,SGD,SGD,,
+"14/03/2030","SRS","EXA","EXAMPLE BANK","Buy","1,000","1.50000","1,510.00","0000000002",
+,1234567,SGX,Stock,,,SGD,SGD,,
+"02/03/2030","CDP","5EX","INVENTED REIT","Buy","1,500","1.90000","2,865.00","0000000001",
+,1234567,SGX,Stock,,,SGD,SGD,,
+
+ 
+

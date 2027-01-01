@@ -1,0 +1,41 @@
+# HSBC Singapore credit card statements, the PDFs. Purchases are positive.
+id = "sg.hsbc.card.statement"
+bank = "HSBC"
+account = "Liabilities:HSBC:Card"
+currency = "SGD"
+
+[match]
+# The line above it has the first words of two of the names.
+header = ["DATE", "DATE", "DESCRIPTION", "AMOUNT(SGD)"]
+contains = '^POST,TRAN'
+
+[pdf]
+# On the first page, the summary of the account is to the right of the table.
+beside = true
+end = '^Continued on next page'
+
+[find]
+# The CSV files only have the last four digits, and the account has to be the same. The name on the
+# card stands before the number in the table.
+account = '(?:^(?:\d{4}-){3}|\d{4}-XXXX-XXXX-)(\d{4}),?$'
+balance_day = '^(?:Statement )?From \d+ \w+ \d{4} to (\d+ \w+ \d{4})'
+
+[columns]
+day = 1
+purchased = 2
+text = "DESCRIPTION"
+amount = "AMOUNT(SGD)"
+
+[read]
+day = "%d %b"
+balance_day = "%d %b %Y"
+minus = "CR"
+owed_is_positive = true
+
+[rows]
+skip = ['^,,.* \d{4}-XXXX-XXXX-\d{4},$']
+opening_balance = '^,,Previous Statement Balance,'
+closing_balance = '^,,Total Due,'
+
+[continued]
+text = "DESCRIPTION"

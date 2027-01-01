@@ -1,0 +1,54 @@
+# Saxo Bank trades with their bookings, saved as XLSX. The sheet of trades has what each one cost in
+# the currency of the account, with all fees. Only the sheet of bookings has the number of the account.
+#
+# The rows of the account statement name the number of the trade, so the money isn't counted twice.
+# The price isn't read, because it can be in another currency.
+id = "saxo.trades"
+bank = "Saxo"
+account = "Assets:Saxo"
+
+[match]
+sheet = "Trades"
+header = [
+  "Client ID", "Trade Date", "Value Date", "Position ID", "Trade ID", "Corporate Action Id",
+  "Bk Record Id", "Booking Id", "Transaction Type", "Event",
+  [
+    "Booked Amount (SGD)", "Booked Amount (USD)", "Booked Amount (EUR)", "Booked Amount (GBP)",
+    "Booked Amount (HKD)", "Booked Amount (JPY)", "Booked Amount (AUD)", "Booked Amount (CAD)",
+    "Booked Amount (CHF)", "Booked Amount (CNH)", "Booked Amount (DKK)", "Booked Amount (MYR)",
+    "Booked Amount (NOK)", "Booked Amount (NZD)", "Booked Amount (SEK)",
+  ],
+  "Currency", "Conversion Rate", "Conversion cost", "Realized P/L", "Total cost", "Instrument",
+  "Instrument Symbol", "Instrument ISIN", "Instrument currency", "Type", "Exchange Description",
+  "Order ID", "Adjusted Trade Date", "Trade execution date", "Trade Event Type", "Trade Type",
+  "Open/Close", "Traded Quantity", "Price", "Traded Value", "Spread cost", "From Derivative",
+  "Underlying asset type",
+]
+
+[find]
+# In the sheet of bookings, where the number of the trade comes after that of the account.
+account = '^(\w+/\w+),\d+,'
+
+[columns]
+day = "Trade Date"
+text = "Instrument"
+amount = 11
+currency = "Currency"
+reference = "Trade ID"
+
+[read]
+day = "%d-%b-%Y"
+
+[expect]
+"Transaction Type" = ["Trade"]
+
+[trades]
+action = "Event"
+arrived = ["Buy To Open"]
+left = ["Sell To Close"]
+moved = ["Transfer in To Open", "Transfer out To Close"]
+units = "Traded Quantity"
+# The symbol changes when a company takes another name, and this doesn't.
+commodity = "{Instrument ISIN}"
+name = "Instrument"
+cash = true

@@ -1,0 +1,20 @@
+.DS_Store
+.dart_tool/
+build/
+.env
+.env.*
+
+# Real financial data never belongs here. Tests use fictional fixtures.
+*.csv
+*.xls
+*.xlsx
+*.pdf
+*.beancount
+*.bean
+*.fin
+*.sqlite
+*.sqlite-*
+*.db
+!**/test/fixtures/**
+# Repeated because the line above would bring it back.
+.dart_tool/

@@ -1,0 +1,40 @@
+# UOB credit card statements, the PDFs. Purchases are positive. One can be about several cards, each
+# with the balance of the statement before and a total.
+id = "sg.uob.card.statement"
+bank = "UOB"
+account = "Liabilities:UOB:Card"
+currency = "SGD"
+
+[match]
+header = ["Post", "Trans", "Description of Transaction", "Transaction Amount"]
+contains = '^United Overseas Bank Limited'
+
+[pdf]
+# A page can have a line to cut along between the table and the small print.
+end = '^(-+ ?End of Transaction Details|-{20}|Please note that you)'
+
+[find]
+# The name on the card follows the number.
+account = '^(\d{4}-\d{4,6}-\d{4,5}(?:-\d{4})?)[ ,]'
+balance_day = '^Statement Date,(\d+ \w+ \d+)$'
+
+[columns]
+day = "Post"
+purchased = "Trans"
+text = "Description of Transaction"
+amount = "Transaction Amount"
+
+[read]
+day = "%d %b"
+balance_day = "%d %b %Y"
+minus = "CR"
+owed_is_positive = true
+
+[rows]
+# The second line of the header has the currency.
+skip = ['^Date,Date,,SGD$', '^,,SUB TOTAL,']
+opening_balance = '^,,PREVIOUS BALANCE,'
+closing_balance = '^,,TOTAL BALANCE FOR '
+
+[continued]
+text = "Description of Transaction"

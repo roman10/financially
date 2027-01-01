@@ -1,0 +1,47 @@
+# Morgan Stanley StockPlan Connect: shares that were sold, saved as CSV from the withdrawals report.
+# The units are negative and "Net Amount" is the money they brought in. A "Dividend" row is a sale of
+# shares that came from a dividend: its units are negative too, and the amount is units times price.
+# No report says that those shares came.
+#
+# If the company split its shares, a note under the table says which rows are in units from before.
+# It doesn't say how many new shares there are for an old one, so [new_units] does. The other reports
+# give all shares as they are since the split, and say so in [since_split].
+id = "us.morgan-stanley.withdrawals"
+bank = "Morgan Stanley"
+account = "Assets:MorganStanley"
+currency = "USD"
+note = "This report writes “$” without saying whose dollars, and some downloads have been in another currency than US dollars. It was read as US dollars, so compare a price in it with the one that day on Morgan Stanley’s website. If they differ, undo this import."
+
+[match]
+header = [
+  "Execution Date", "Order Number", "Plan", "Type", "Order Status", "Price", "Quantity",
+  "Net Amount", "Net Share Proceeds", "Tax Payment Method",
+]
+
+[columns]
+day = "Execution Date"
+text = ["Type", "Plan"]
+reference = "Order Number"
+amount = "Net Amount"
+
+[read]
+day = "%d-%b-%Y"
+old_units_day = "%B %d,%Y"
+
+[rows]
+# The note is under every download. The day in it is the last one with units from before.
+old_units = ['on or prior to (?:the )?(\w+ \d+,\d{4})', '^Please note .* split']
+
+[expect]
+"Order Status" = ["Complete"]
+
+[trades]
+action = "Type"
+left = ["Sale"]
+given_and_sold = ["Dividend"]
+units = "Quantity"
+price = "Price"
+commodity = "{Plan}"
+
+[new_units]
+'Alphabet .*July 15,2022 stock split' = "20 for 1"

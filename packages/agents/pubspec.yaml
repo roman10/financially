@@ -1,0 +1,13 @@
+name: agents
+description: What AI apps can ask Pursefolk, and the MCP server that passes it on to the open app.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  crypto: ^3.0.7
+dev_dependencies:
+  test: ^1.31.0
+executables:
+  pursefolk_mcp:

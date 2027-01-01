@@ -1,0 +1,38 @@
+# DBS Supplementary Retirement Scheme account, saved as CSV from digibank, as it has been since the
+# end of 2026.
+id = "sg.dbs.srs.v2"
+bank = "DBS"
+account = "Assets:DBS:SRS"
+currency = "SGD"
+
+[match]
+# The bank has a letter missing in the name of one.
+header = [
+  "Transaction Date", "Transaction Code", "Transaction ID", "Currency Code", "Transaction Amount",
+  "Transaction Type", "Transaction Particulars 1",
+  ["Transaction Partculars 2", "Transaction Particulars 2"], "Value Date",
+]
+contains = '^SRS Transactions,*$'
+
+[find]
+account = '^Account,([\d-]+),*$'
+balance = '^Available Cash Balance, *SGD (-?[\d,]*\d(\.\d+)?)'
+# The day of the download, not of the newest row.
+balance_day = '^Date,(\d+ \w+ \d+)'
+
+[columns]
+day = "Transaction Date"
+text = ["Transaction Partculars 2", "Transaction Particulars 1"]
+reference = "Transaction ID"
+amount = "Transaction Amount"
+
+[direction]
+column = "Transaction Type"
+money_in = ["Credit"]
+money_out = ["Debit"]
+
+[expect]
+"Currency Code" = ["SGD"]
+
+[read]
+day = "%d %b %Y"

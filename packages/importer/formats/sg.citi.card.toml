@@ -1,0 +1,19 @@
+# Citibank Singapore credit cards: account activity saved as CSV. The file has no header, no balance
+# and no currency. Its columns are the day, the text, two for amounts, and the card number. Money
+# spent is negative. Only the first amount column has been seen in use.
+id = "sg.citi.card"
+bank = "Citi"
+account = "Liabilities:Citi:Card"
+currency = "SGD"
+
+[match]
+shape = ['\d\d/\d\d/\d{4}', '.+', '(-?[\d,.]+)?', '(-?[\d,.]+)?', "'?\\d{16}'?"]
+
+[columns]
+day = 1
+text = 2
+amount = [3, 4]
+account = 5
+
+[read]
+day = "%d/%m/%Y"

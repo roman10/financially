@@ -1,0 +1,41 @@
+# OCBC Securities trades, saved as CSV. Each trade has two lines. The second one has the account
+# number, the exchange and the currencies, under columns with other names.
+#
+# "Account" on the first line says where the units are held. Only purchases have been seen so far.
+id = "sg.ocbc.securities"
+bank = "OCBC"
+account = "Assets:OCBC:Securities"
+
+[match]
+header = [
+  "Date", "Account", "Code", "Name", "Action", "Quantity", "Price", "Nett amount",
+  "Contract/Reference",
+]
+
+[columns]
+day = "Date"
+text = ["Account", "Action", "Code", "Name"]
+reference = "Contract/Reference"
+amount = "Nett amount"
+
+[read]
+day = "%d/%m/%Y"
+
+[continued]
+text = ["Code", "Name"]
+account = "Account"
+currency = "Nett amount"
+price_currency = "Price"
+
+[trades]
+action = "Action"
+arrived = ["Buy"]
+left = ["Sell"]
+units = "Quantity"
+price = "Price"
+commodity = "SGX-{Code}"
+place = "Account"
+
+[places]
+CDP = "Assets:CDP"
+SRS = "Assets:OCBC:SRS"

@@ -1,0 +1,25 @@
+name: financially_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/ledger
+  - packages/agents
+  - packages/prices
+  - packages/download
+  - packages/pdf_text
+  - packages/picture_text
+  - packages/importer
+  - packages/views
+  - packages/cli
+  - packages/sync
+  - packages/wifi
+  - app
+dev_dependencies:
+  lints: ^6.1.0
+
+# SQLite with the encryption of SQLite3 Multiple Ciphers. Files without a key are as before.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

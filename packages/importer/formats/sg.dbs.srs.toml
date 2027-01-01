@@ -1,0 +1,23 @@
+# DBS Supplementary Retirement Scheme account, saved as CSV from digibank.
+id = "sg.dbs.srs"
+bank = "DBS"
+account = "Assets:DBS:SRS"
+currency = "SGD"
+
+[match]
+header = ["Date", "Code", "Reference No.", "Debit(Withdrawal)", "Credit(Deposit)"]
+
+[find]
+account = 'SRS Account ([\d -]+)'
+balance = 'Available Cash Balance:,(-?[\d,]*\d(\.\d+)?)'
+# The day of the download, not of the newest row.
+balance_day = 'Statement as at:, *(\d+ \w+ \d+)'
+
+[columns]
+day = "Date"
+text = ["Code", "Reference No."]
+money_out = "Debit(Withdrawal)"
+money_in = "Credit(Deposit)"
+
+[read]
+day = "%d %b %Y"

@@ -1,0 +1,15 @@
+Account details for:,360 Account 111-222222-333
+Available Balance,"1,900.00"
+Ledger Balance,"2,000.00"
+
+Transaction History
+Transaction date,Value date,Description,Withdrawals(SGD),Deposits(SGD)
+28/03/2030,28/03/2030,"FUND TRANSFER
+OTHR - Example rent               to EXAMPLE PERSON","1,250.00",
+15/03/2030,18/03/2030,DEBIT PURCHASE,12.50,
+,,xx-0000 EXAMPLE BAKERY           SINGAPORE
+15/03/2030,16/03/2030,GIRO - SALARY,,"3,000.00"
+,,INVENTED CORP, MARCH
+,,REF 0000
+01/03/2030,01/03/2030,"INTEREST CREDIT
+",,0.05

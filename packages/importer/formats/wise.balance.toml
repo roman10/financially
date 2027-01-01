@@ -1,0 +1,27 @@
+# Wise balance statement, saved as CSV. Each file is about one currency, and every row has the balance
+# after it. Newer files have more columns after these, about investments.
+id = "wise.balance"
+bank = "Wise"
+account = "Assets:Wise"
+
+[match]
+header = [
+  "TransferWise ID", "Date", "Amount", "Currency", "Description", "Payment Reference",
+  "Running Balance", "Exchange From", "Exchange To", "Exchange Rate", "Payer Name", "Payee Name",
+  "Payee Account Number", "Merchant", "Card Last Four Digits", "Card Holder Full Name",
+  "Attachment", "Note", "Total fees", "Exchange To Amount",
+]
+more_columns = true
+
+[columns]
+day = "Date"
+text = ["Description", "Payment Reference", "Merchant", "Note"]
+reference = "TransferWise ID"
+amount = "Amount"
+balance = "Running Balance"
+currency = "Currency"
+foreign_amount = "Exchange To Amount"
+foreign_currency = "Exchange To"
+
+[read]
+day = "%d-%m-%Y"

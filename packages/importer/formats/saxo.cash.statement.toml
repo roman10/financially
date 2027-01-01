@@ -1,0 +1,29 @@
+# Saxo Bank account statement, the PDF. It has the same rows as saxo.cash.
+id = "saxo.cash.statement"
+bank = "Saxo"
+account = "Assets:Saxo"
+note = "This file says what shares cost and what they were sold for, but not how many there were. The report of your trades says that. If you haven’t imported it yet, download it from Saxo as an Excel file. The app then puts the two together."
+
+[match]
+header = ["Posting Date", "Value Date", "Event", "Net Change", "Cash Balance", "Comment"]
+contains = '^Account Statement Report$'
+
+[pdf]
+ends_with_page = true
+centred = true
+
+[find]
+account = '^Account Statement, ([\w/]+), [A-Z]{3}$'
+currency = '^Account Statement, [\w/]+, ([A-Z]{3})$'
+opening_balance = '^(-?[\d,]+\.\d\d),(?:-?[\d,]+\.\d\d,){3}-?[\d,]+\.\d\d$'
+balance = '^(?:-?[\d,]+\.\d\d,){3}(-?[\d,]+\.\d\d),-?[\d,]+\.\d\d$'
+balance_day = '^\d+-\w+-\d+ - (\d+-\w+-\d+)$'
+
+[columns]
+day = "Posting Date"
+text = ["Event", "Comment"]
+amount = "Net Change"
+balance = "Cash Balance"
+
+[read]
+day = "%d-%b-%Y"

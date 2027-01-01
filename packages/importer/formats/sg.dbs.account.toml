@@ -1,0 +1,28 @@
+# DBS accounts that can hold several currencies: "Transaction History" saved as CSV from digibank.
+# Each file is about one currency. Some text has commas that the bank doesn't quote, so a line can
+# have more cells than the header. They all belong to the last column.
+id = "sg.dbs.account"
+bank = "DBS"
+account = "Assets:DBS"
+
+[match]
+header = [
+  "Transaction Date", "Value Date", "Statement Code", "Reference", "Debit Amount",
+  "Credit Amount", "Client Reference", "Additional Reference", "Misc Reference",
+]
+
+[find]
+account = '^Account Details For:,.*?([\d-]{9,}),*$'
+currency = 'Currency:, *([A-Z]{3}) - '
+balance = 'Ledger Balance:,(-?[\d,]*\d(\.\d+)?)'
+# The day of the download, not of the newest row.
+balance_day = 'Statement as at:, *(\d+ \w+ \d+)'
+
+[columns]
+day = "Transaction Date"
+text = ["Statement Code", "Reference", "Client Reference", "Additional Reference", "Misc Reference"]
+money_out = "Debit Amount"
+money_in = "Credit Amount"
+
+[read]
+day = "%d %b %Y"

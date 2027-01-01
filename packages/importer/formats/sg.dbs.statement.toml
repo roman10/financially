@@ -1,0 +1,96 @@
+# DBS and POSB consolidated statements, the PDFs. One is about several accounts, and about each
+# currency that an account can hold. Every row has the balance after it, except in the account for CPF
+# investments, where a line of its own has it at the end of a day.
+id = "sg.dbs.statement"
+bank = "DBS"
+
+[currencies]
+"SINGAPORE DOLLAR" = "SGD"
+"UNITED STATES DOLLAR" = "USD"
+
+[match]
+header = [
+  "Date", "Description", ["Contract No.", ""], "Withdrawal (-)", "Deposit (+)",
+  ["Balance", "Balance (SGD)"],
+]
+contains = '^Consolidated Statement$'
+
+[pdf]
+# A table that goes on on the next page has the balance so far at its end.
+end = '^(?:Balance Carried Forward(?:,|$)|Total:,|(?:Account Summary|Transaction Details) as of )'
+page = 'Page (\d+) of (\d+)$'
+# What happened to a fixed deposit. The money that came out of it is a row of the savings account.
+not_read = ['^\d\d/\d\d/\d{4},\d{6,},']
+
+[[accounts]]
+account = "Assets:DBS:SRS"
+# The second one is above the table with what the account holds.
+above = '^(?:Supplementary Retirement Scheme Account,Account No\. |SRS Account,)(\d[\d-]+)(?:,|$)'
+
+[[accounts]]
+account = "Assets:DBS:CPF"
+above = '^(?:CPF Investment Account,Account No\. |CPFIS-OA,)(\d[\d-]+)(?:,|$)'
+
+[[accounts]]
+account = "Assets:DBS"
+above = '^(?!(?:Fixed Deposit|FIXED DEPOSIT|CPF|S(?:RS|upplementary)) ?).*,Account No\. (\d[\d-]+)$'
+
+# Fixed deposits have no table like the others, but the first page says how much is in them.
+[[balances]]
+account = "Assets:DBS:Fixed-Deposit"
+line = '^FIXED DEPOSIT,(\d[\d-]+),([A-Z]{3}),([\d,]+\.\d\d),'
+
+# The table of this one can end without a balance.
+[[balances]]
+account = "Assets:DBS:CPF"
+currency = "SGD"
+line = '^CPFIS-OA,(\d[\d-]+),([\d,]+\.\d\d)$'
+
+[find]
+currency = '(?:^,CURRENCY: |,(?:Balance|Market Value##) \()([A-Z ]+)[,)]'
+balance_day = '^Account Summary as at (\d+ \w+ \d+)$'
+
+[columns]
+day = "Date"
+text = ["Description", "Contract No."]
+money_out = "Withdrawal (-)"
+money_in = "Deposit (+)"
+balance = "Balance"
+
+[read]
+day = "%d/%m/%Y"
+balance_day = "%d %b %Y"
+minus = "-"
+
+[rows]
+opening_balance = '^,Balance Brought Forward,,,,(?:[A-Z]{3} )?[\d,.]+-?$'
+balance_optional = true
+closing_balance = '^,?Total Balance Carried Forward(?: in [A-Z]{3})?:.*\d'
+skip = [
+  '^,CURRENCY: ',
+  # A month without interest ends with a line that has only its last day and the balance.
+  '^\d\d/\d\d/\d{4},,,,,[\d.,]+-?$',
+  # Those of the account for CPF investments can have no balance.
+  '^,(?:Balance Brought Forward|Total Balance Carried Forward:),*$',
+  # A mark above a table that goes on, or below one that ends.
+  '^\w,[\d, ]*$',
+]
+
+[continued]
+text = "Description"
+
+# What was bought with retirement money. The table for that of CPF has more columns, but doesn't say
+# what was gained.
+[holdings]
+header = [
+  "Name", "Free Qty*", ["Pending Sales (Qty/ SGD)", ""], ["Unit Cost# (SGD)", ""],
+  "Total Cost (SGD)", "Market Value## (SGD)", ["Unrealised Profit/Loss (SGD)", ""],
+]
+header_lines = 3
+name = "Name"
+# Singapore Savings Bonds and Treasury bills, with the day on which they end.
+commodity = '^((?:SSB|TB) \w+)(?: \d{6})?$'
+units = "Free Qty*"
+# The bank doesn't always know the value.
+closing = ["Market Value## (SGD)", "Total Cost (SGD)"]
+total = '^Total:,(?:[\d,]+\.\d\d,(?=[\d,]+\.\d\d))?([\d,]+\.\d\d)'

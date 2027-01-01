@@ -1,0 +1,12 @@
+name: prices
+description: What currencies, shares, homes and anything else a person owns are worth, and where that is from.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  http: ^1.5.0
+  ledger: ^0.1.0
+dev_dependencies:
+  test: ^1.31.0

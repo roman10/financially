@@ -1,0 +1,19 @@
+# HSBC Singapore bank accounts: transaction history saved as CSV. The file has no header. Its columns
+# are the day, the text, the amount and the balance after the row. It says neither the number of the
+# account nor its currency.
+id = "sg.hsbc.account"
+bank = "HSBC"
+account = "Assets:HSBC"
+currency_in_name = ["SGD", "USD", "EUR", "GBP", "AUD", "NZD", "CAD", "CHF", "HKD", "JPY", "CNY"]
+
+[match]
+shape = ['\d\d/\d\d/\d{4}', '.+', '-?[\d,]*\d\.\d\d', '-?[\d,]*\d\.\d\d']
+
+[columns]
+day = 1
+text = 2
+amount = 3
+balance = 4
+
+[read]
+day = "%d/%m/%Y"

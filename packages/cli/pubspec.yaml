@@ -1,0 +1,17 @@
+name: fin
+description: Command line for the Pursefolk ledger.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  args: ^2.7.0
+  importer: ^0.1.0
+  ledger: ^0.1.0
+  path: ^1.9.1
+  prices: ^0.1.0
+dev_dependencies:
+  test: ^1.31.0
+executables:
+  fin:

@@ -1,0 +1,61 @@
+name: pursefolk
+description: Pursefolk for the Mac, the iPhone and Android phones.
+# The number after the plus goes up with each upload to a store: see README.md.
+version: 0.1.0+1
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  agents: ^0.1.0
+  desktop_drop: ^0.7.0
+  file_selector: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  local_auth: ^3.0.4
+  http: ^1.5.0
+  material_ui: ^1.14.0
+  paired_store:
+    git:
+      url: https://github.com/roman10/paired_store.git
+      ref: 4b4157006751b7ff4c3b1ed6cef28efc50db704b
+  path: ^1.9.1
+  prices: ^0.1.0
+  qr: ^4.0.0
+  qr_code_dart_scan: ^0.14.0
+  sodium: ^4.0.4
+  sync: ^0.1.0
+  url_launcher: ^6.3.2
+  views: ^0.1.0
+  wifi: ^0.1.0
+dev_dependencies:
+  file_selector_platform_interface: ^2.7.0
+  flutter_test:
+    sdk: flutter
+  ledger: ^0.1.0
+  url_launcher_platform_interface: ^2.3.2
+flutter:
+  # Only for the menu over chosen text on Android.
+  uses-material-design: true
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: fonts/Figtree.ttf
+    - family: Fraunces
+      fonts:
+        - asset: fonts/Fraunces.ttf
+  assets:
+    - assets/mascot.png
+    - assets/mascot-dark.png
+    # Figtree in the two weights of a PDF file, which can't choose one. A script makes them:
+    # tool/pdf_fonts.py.
+    - fonts/Figtree-Regular.ttf
+    - fonts/Figtree-SemiBold.ttf
+    # The licences of the fonts have to come with them.
+    - fonts/Figtree-OFL.txt
+    - fonts/Fraunces-OFL.txt
+    # Those of the libraries that aren't Dart. Flutter only finds the ones of the packages.
+    - assets/licenses/
+    # The privacy policy. A script makes it from the one that the owner approves.
+    - assets/privacy.md

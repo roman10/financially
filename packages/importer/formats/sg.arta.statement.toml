@@ -1,0 +1,87 @@
+# Arta Finance monthly statements, the PDFs. BNY Pershing keeps the account and writes them.
+#
+# Money that isn't invested is in a money market fund. Both are the money of the account here, because
+# the fund is worth 1 US dollar for each unit, and the bank moves money in and out by itself.
+id = "sg.arta.statement"
+bank = "Arta Finance"
+account = "Assets:Arta"
+currency = "USD"
+
+[match]
+header = [
+  "Process/ Settlement Date", ["Trade/ Transaction Date", ""], "Activity Type", "Description",
+  "Quantity", "Price", "Accrued Interest", "Amount", "Currency",
+]
+contains = '(?:ARTAFINANCE\.COM|artafinance\.com)'
+
+[pdf]
+end = '^(?:TOTAL [A-Z]|Total Value of Transactions|Total Accrued Interest,|Transactions Summary|Page \d+ of \d+)'
+header_lines = 3
+close_columns = true
+page = '^Page (\d+) of (\d+)$'
+# What went in and out of the money market fund.
+skip = ['^[\d/]+,(?:Opening Balance|Closing Balance|Deposit|Withdrawal),']
+
+[find]
+account = 'Account Number: ([A-Z\d-]+)$'
+balance_day = '^(?:.*,)?\w+ \d+, \d{4} - (\w+ \d+, \d{4})$'
+opening_balance = '^TOTAL CASH, MONEY FUNDS AND BANK DEPOSITS,\$([\d,.]+\.\d\d),'
+balance = '^TOTAL CASH, MONEY FUNDS AND BANK DEPOSITS,\$[\d,.]+\.\d\d,\$([\d,.]+\.\d\d)(?:,|$)'
+
+[split]
+column = "Activity Type"
+pattern = '(?:PURCHASED|SOLD|SECURITY REDEEMED) ([A-Z0-9.]+)'
+
+[columns]
+day = "Process/ Settlement Date"
+purchased = "Trade/ Transaction Date"
+text = ["Activity Type", "Description"]
+amount = "Amount"
+
+[read]
+day = "%m/%d/%y"
+balance_day = "%B %d, %Y"
+
+[expect]
+"Currency" = ["USD"]
+
+[rows]
+skip = [
+  # Headings.
+  '^,*(?:Securities Bought and Sold|Dividends and Interest|Distributions|Fees|Cash Withdrawals and Deposits|Other Transactions),*$',
+  '^,*Total (?:Securities Bought and Sold|Dividends and Interest|Distributions|Fees|Cash Withdrawals and Deposits|Other Transactions)\b',
+  # What the rows in each currency come to.
+  '^,*(?:U\.S\. DOLLARS|[A-Z ]+),*(?:-?[\d,.]+,+){2}[A-Z]{3}$',
+]
+
+[continued]
+text = ["Activity Type", "Description"]
+
+[trades]
+action = "Activity Type"
+arrived = ["PURCHASED"]
+left = ["SOLD", "SECURITY REDEEMED"]
+# A note that is paid back in shares, and shares that go to another part of the same account.
+moved = ["MERGER SECURITY EXCHANGED", "ACTIVITY WITHIN YOUR ACCT"]
+units = "Quantity"
+price = "Price"
+commodity = "{10}"
+name = "Description"
+cash = true
+signed = true
+
+[holdings]
+header = [
+  "", "Security Identifier", "Quantity", "Market Price", "Market Value", ["Unrealized Gain/Loss", ""],
+  ["Estimated Annual Income", ""], ["Estimated Yield", ""], ["Accrued Interest", ""],
+]
+header_lines = 2
+name = 1
+code = "Security Identifier"
+# Such as "*" or "*,5" for what is said below the table, and "M" for what is held on margin. A number
+# can stand right before the name. That of a company can also start with one, such as "3M".
+marks = '(?:[*M\d](?:,[*M\d])* |[*\d](?:,[*\d])*(?=[A-Z]{2}))'
+units = "Quantity"
+closing = "Market Value"
+skip = ['^Total ']
+total = '^TOTAL (?!CASH\b)[^,]+,\$([\d,.]+\.\d\d)(?:,|$)'

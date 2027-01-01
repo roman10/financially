@@ -1,0 +1,54 @@
+# OCBC statements of a Supplementary Retirement Scheme account, the PDFs. Every row of its cash has the
+# balance after it. Below the cash are the units that came and went, which this leaves out, because the
+# table after them has what the account holds at the end of the month.
+id = "sg.ocbc.srs.statement"
+bank = "OCBC"
+account = "Assets:OCBC:SRS"
+currency = "SGD"
+
+[match]
+header = ["DATE", "DESCRIPTION", "DEBIT ($)", "CREDIT ($)", "BALANCE ($)"]
+contains = '^SUPPLEMENTARY RETIREMENT SCHEME$'
+
+[pdf]
+# Every page has the names of the columns, also one that only has something else below them.
+end = '^(SECURITY INVESTMENT ACTIVITY$|INVESTMENT VALUE AS OF THIS MONTH$|Total Cost \(\$\),|OTHER INFORMATION$|\.{20}|.*/PG ?\d+ ?OF )'
+page = '/PG ?(\d+) ?OF ?(\d+)'
+# The units that came and went.
+skip = ['^\d\d[A-Z]{3},(.+,)?[+-][\d.,]+(,[\d.,]+)?$', '^\d\d[A-Z]{3},.+BALANCE BROUGHT FORWARD,']
+
+[find]
+account = '^ACCOUNT NUMBER,(\d[\d-]+)$'
+# Where the investments are listed.
+balance_day = '^Quantity Receivable,at,(\d\d/\d\d/\d{4})$'
+
+[columns]
+day = "DATE"
+text = "DESCRIPTION"
+money_out = "DEBIT ($)"
+money_in = "CREDIT ($)"
+balance = "BALANCE ($)"
+
+[read]
+day = "%d%b"
+balance_day = "%d/%m/%Y"
+
+[rows]
+opening_balance = '^\d\d[A-Z]{3},BAL. BROUGHT FORWARD,'
+
+[continued]
+text = "DESCRIPTION"
+
+# Each investment has three lines: its units and what they cost, then the units on hold and what all of
+# them are worth, and then the units still to come. Most shares have a name that only this bank uses.
+[holdings]
+header = ["Investment", "Quantity", "Cost ($)"]
+lines = 3
+name = "Investment"
+units = "Quantity"
+cost = "Cost ($)"
+closing = "Cost ($)"
+closing_line = 2
+commodity = '^\w+ ((?:SSB|TB) \w+)(?: \d{6})?$'
+own_code = '^(\S+) '
+total_cost = '^Total Cost \(\$\),([\d,.]+)$'

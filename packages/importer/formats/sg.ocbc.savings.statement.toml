@@ -1,0 +1,53 @@
+# OCBC current and savings account statements, the PDFs. Every row has the balance after it. Of a home
+# loan they only say what is still owed.
+id = "sg.ocbc.savings.statement"
+bank = "OCBC"
+account = "Assets:OCBC"
+currency = "SGD"
+
+[match]
+# The line above it has the rest of the names: Transaction Date, Value Date.
+header = ["Date", "Date", "Description", "Cheque", "Withdrawal", "Deposit", "Balance"]
+# A statement of a single account can come without this page. The period is then above the table.
+contains = '^(INFORMATION AT A GLANCE|[^,]+,\d+ [A-Z]{3} \d{4} TO \d+ [A-Z]{3} \d{4})$'
+
+[pdf]
+# The totals can be alone on the last page, below the names of the columns.
+end = '^(Deposit Insurance Scheme|Total Withdrawals/Deposits,)'
+page = 'Page (\d+) of (\d+)$'
+# Loans in other currencies.
+not_read = ['^Your Total (?!Singapore Dollar ).*Loans,.*[1-9]']
+
+[[balances]]
+line = '^HOUSING LOAN,(\d[\d-]+),([\d,]+\.\d\d)$'
+currency = "SGD"
+account = "Liabilities:OCBC:Loan"
+loan = true
+total = '^Your Total Singapore Dollar Loans,([\d,]+\.\d\d)$'
+
+[find]
+account = '^Account No\. (\d[\d-]+)$'
+# Alone on a line, or at the end of the period.
+balance_day = '^(?:[^,]+,\d+ [A-Z]{3} \d{4} TO )?(\d+ [A-Z]{3} \d{4})$'
+
+[columns]
+# The bank's CSV files have this day too, and not the one from which the money earns interest.
+day = 1
+text = "Description"
+reference = "Cheque"
+money_out = "Withdrawal"
+money_in = "Deposit"
+balance = "Balance"
+
+[read]
+day = "%d %b"
+balance_day = "%d %b %Y"
+
+[rows]
+opening_balance = ',BALANCE B/F,'
+closing_balance = ',BALANCE C/F,'
+# Interest is on the first day of the next month, but on the statement of this one.
+days_overlap = true
+
+[continued]
+text = "Description"

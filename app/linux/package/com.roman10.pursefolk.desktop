@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Pursefolk
+GenericName=Personal Finance
+Comment=Your finances, on your own devices
+Exec=pursefolk
+Icon=com.roman10.pursefolk
+Categories=Office;Finance;
+Keywords=money;bank;accounts;budget;ledger;
+StartupNotify=true
+StartupWMClass=com.roman10.pursefolk

@@ -1,0 +1,220 @@
+; -*- mode: beancount -*-
+;; Everything in the documented language that Beancount accepts, with invented data.
+* Options
+option "title" "Torture \"quoted\" \\ test" ; comment after an option
+option "operating_currency" "SGD"
+option "operating_currency" "USD"
+option "name_assets" "Vermögen"
+option "name_income" "Income-2"
+
+; Plugins, without and with a configuration.
+plugin "beancount.plugins.implicit_prices"
+plugin "beancount.plugins.commodity_attr" "{}"
+
+** Accounts
+:PROPERTIES:
+#+STARTUP: showall
+! ignored & also ignored
+2020-01-01 open Vermögen:Bargeld
+2020/1/2 open Vermögen:Bank:Girokonto-1 SGD,USD , EUR ; three currencies
+2020-01-01 open Vermögen:Broker:Fonds "FIFO"
+2020-01-01 open Vermögen:Broker:Aktien ABC,XYZ "STRICT"
+  sector: "tech" ; comment on a detail
+  ; comment line under an open
+2020-01-01 open Vermögen:Buchstaben V ,W "NONE"
+2020-01-01 open Vermögen:Tresor-現金:2nd
+2020-01-01 open Liabilities:Kreditkarte
+2020-01-01 open Equity:Opening-Balances
+2020-01-01 open Income-2:Lohn
+2020-01-01 open Income-2:Gewinne
+2020-01-01 open Expenses:Essen
+2020-01-01 open Expenses:Gebühren
+2020-01-01	open	Expenses:Old
+2020-12-31 close Expenses:Old
+
+2020-01-01 commodity SGD
+2020-01-01 commodity USD
+  name: "US Dollar"
+2020-01-01 commodity EUR
+2020-01-01 commodity ABC
+2020-01-01 commodity XYZ
+2020-01-01 commodity /ESH21
+2020-01-01 commodity X'Y.Z_A-1
+2020-01-01 commodity V
+2020-01-01 commodity W
+
+2020-01-05 pad Vermögen:Bank:Girokonto-1 Equity:Opening-Balances
+2020-01-06 balance Vermögen:Bank:Girokonto-1 10,000.00 SGD
+2020-01-06 balance Vermögen:Bank:Girokonto-1 0 ~ 0.01 USD
+2020-01-06 balance Vermögen:Bargeld (1 + 1) - 2 ~ 0.05 * 2 SGD ; both can be calculations
+
+2020-01-07 price USD 1.35 SGD
+2020-01-07 price ABC 100/8 USD
+2020-01-07 price V 2 W
+2020-01-07 event "location" "Singapore, \"the little red dot\""
+2020-01-07 query "food" "SELECT account, sum(position)
+  WHERE account ~ 'Essen'
+2020-01-08 open to misreading; still inside the query
+  GROUP BY 1"
+2020-01-07 note Vermögen:Bank:Girokonto-1 "Spoke to Ana; she said \"wait\"" #call ^ticket-1
+  spoken-at: 2020-01-07
+2020-01-07 document Vermögen:Bank:Girokonto-1 "/dev/null" #statement ^ticket-1
+2020-01-07 custom "budget" Expenses:Essen "monthly" 400.00 SGD 1.5 (-2) TRUE FALSE 2020-01-31 (3) (-4) USD
+
+; Flags
+2020-01-08 * "Payee" "Narration"
+2020-01-08 ! "Only a narration"
+2020-01-08 txn "Written with txn"
+2020-01-08 txn
+2020-01-08 *
+2020-01-08 * "" "An empty payee"
+2020-01-08 * "An empty narration" ""
+2020-01-08 # "Hash flag"
+2020-01-08 & "Ampersand"
+2020-01-08 ? "Question"
+2020-01-08 % "Percent"
+2020-01-08 M "Letter"
+2020-01-08*"No""spaces"#tight^tight;comment
+
+; Tags, links and details
+2020-01-09 * "Kopitiam" "Lunch" #food ^receipt/1 #a-b_c.d/e
+  #second-line ^another ; comment after tags
+  ; comment under the tags
+  text: "x"
+  empty-text: ""
+  text2: "Two
+lines; and \\ a \t tab"
+  number: 1,234.50
+  sum: -(1 + 2) * 3 / 4
+  amount: -12.00 SGD
+  day: 2020-02-29
+  account: Expenses:Essen
+  currency: USD
+  letter: V
+  tag: #tagged
+  yes: TRUE
+  no: FALSE
+  null: NULL
+  nothing:
+  open: "a directive name can be a key"
+  camelCase_key-1: 1
+  ; comment above a posting
+  Vermögen:Bargeld  -4.50 SGD ; comment after a posting
+    source: "cash" ; comment after a detail
+    seat: 12
+    ; comment under a detail
+  ! Expenses:Essen
+    kind: "lunch"
+  ; last comment in the entry
+
+; Amounts
+2020-01-10 * "Arithmetic"
+  Vermögen:Bargeld  10 + 2.50 * 2 SGD
+  Vermögen:Bargeld  -(10+5.00)SGD
+  Vermögen:Bargeld  1,000,000.00 SGD
+  Vermögen:Bargeld  -1000000.00 SGD
+  * Vermögen:Bargeld  100 / 3 USD
+  M Vermögen:Bargeld  -100/3 USD
+  Expenses:Essen  5. USD
+  Expenses:Essen  -+5 USD
+  Expenses:Essen  1 /ESH21
+  Expenses:Essen  -1 /ESH21
+  Expenses:Essen  3 X'Y.Z_A-1
+  Expenses:Essen  -3 X'Y.Z_A-1
+2020-01-10 * "Missing amount"
+	Vermögen:Bargeld	-20.00 SGD
+	Expenses:Essen
+2020-01-10 * "Missing currency"
+  Vermögen:Bargeld  -20.00 SGD
+  Expenses:Essen  20.00
+2020-01-10 * "Missing number"
+  Vermögen:Bargeld  -20.00 SGD
+  Expenses:Essen  SGD
+2020-01-10 * "Two currencies, one missing"
+  Vermögen:Bargeld  -20.00 SGD
+  Vermögen:Bargeld  -10.00 USD
+  Expenses:Essen
+
+; Costs
+2020-02-01 * "Buy"
+  Vermögen:Broker:Fonds  10 ABC {100.00 USD}
+  Vermögen:Broker:Fonds  10 ABC {110.00 USD, 2020-01-15}
+  Vermögen:Broker:Fonds  10 ABC {"lot-3", 2020-01-16, 120 USD}
+  Vermögen:Broker:Aktien  5 XYZ {{505.00 USD}}
+  Vermögen:Broker:Aktien  5 XYZ {{505.00 USD, 2020-01-17, "with \"label\""}}
+  Vermögen:Broker:Aktien  5 XYZ {100 # 9.95 USD}
+  Vermögen:Broker:Aktien  2 XYZ {(50 + 50) # 2 * 5 USD, 2020-01-18}
+  Vermögen:Buchstaben  1 V {2 W } @ 3 W
+  Vermögen:Buchstaben  -2 W
+  Vermögen:Bargeld
+2020-02-02 * "Cost from the balance"
+  Vermögen:Broker:Aktien  3 XYZ {}
+  Vermögen:Bargeld  -300.00 USD
+2020-02-02 * "Cost with only a currency"
+  Vermögen:Broker:Aktien  4 XYZ {USD}
+  Vermögen:Bargeld  -300.00 USD
+2020-02-02 * "Total cost with no number"
+  Vermögen:Broker:Aktien  6 XYZ {{ }}
+  Vermögen:Bargeld  -300.00 USD
+2020-02-02 * "Cost with no currency"
+  Vermögen:Broker:Aktien  7 XYZ {50.00, "no-currency"}
+  Vermögen:Bargeld  -350.00 USD
+2020-02-03 * "Sell"
+  Vermögen:Broker:Fonds  -5 ABC {} @ 130 USD
+  Vermögen:Broker:Fonds  -5 ABC {2020-01-15} @@ 650.00 USD
+  Vermögen:Broker:Fonds  -5 ABC {"lot-3"}
+  Vermögen:Broker:Aktien  -4 XYZ {75 USD}
+  Vermögen:Bargeld  2000.00 USD
+  Income-2:Gewinne
+
+; Prices
+2020-02-04 * "Exchange"
+  Vermögen:Bank:Girokonto-1  -135.00 SGD @ 1/1.35 USD
+  Vermögen:Bank:Girokonto-1  100.00 USD
+2020-02-04 * "Total price"
+  Vermögen:Bank:Girokonto-1  -135.00 SGD @@ 100.00 USD
+  Vermögen:Bank:Girokonto-1  100.00 USD
+2020-02-04 * "Price with nothing"
+  Vermögen:Bank:Girokonto-1  -135.00 SGD @
+  Vermögen:Bank:Girokonto-1  100.00 USD
+2020-02-04 * "Total price with nothing"
+  Vermögen:Bank:Girokonto-1  -135.00 SGD @@
+  Vermögen:Bank:Girokonto-1  100.00 USD
+2020-02-04 * "Price with only a currency"
+  Vermögen:Bank:Girokonto-1  -135.00 SGD @ USD
+  Vermögen:Bank:Girokonto-1  100.00 USD
+2020-02-04 * "Price with only a number"
+  Vermögen:Bank:Girokonto-1  -200.00 SGD @ 0.50
+  Vermögen:Bank:Girokonto-1  100.00 USD
+
+; Switched on for a while
+pushtag #trip ; comment after pushtag
+pushtag #nested
+pushmeta place: "Taipei"
+pushmeta place: "Tainan"
+pushmeta checked:
+2020-03-01 * "Tagged" #trip #own
+  place: "its own place wins"
+2020-03-02 * "Tagged too"
+poptag #nested
+popmeta place:
+2020-03-03 * "Back to the first place"
+2020-03-03 note Vermögen:Bargeld "Tagged as well"
+2020-03-03 event "location" "Taipei"
+popmeta checked:
+popmeta place:
+poptag #trip ; comment after poptag
+2020-03-04 * "Not tagged"
+
+; Order on one day: open, balance, others, document, close
+2020-04-01 close Vermögen:Tresor-現金:2nd
+2020-04-01 document Vermögen:Bargeld "/dev/null"
+2020-04-01 * "In the middle"
+  Vermögen:Bank:Girokonto-1  -1.00 SGD
+  Expenses:Gebühren  1.00 SGD
+2020-04-01 balance Liabilities:Kreditkarte 0 SGD
+2020-04-01 open Vermögen:Neu
+
+0999-12-31 event "very old" "still a day"
+; after the last entry
+* The end

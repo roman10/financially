@@ -1,0 +1,30 @@
+# HSBC Singapore credit cards: transaction history saved as CSV. The file has no header, no balance
+# and no currency. Its columns are the posting day, the text and the amount. Money spent is negative.
+#
+# The text ends with the day of the purchase, the last digits of the card, and the amount in the
+# currency of the purchase. Payments don't have that amount.
+id = "sg.hsbc.card"
+bank = "HSBC"
+account = "Liabilities:HSBC:Card"
+currency = "SGD"
+
+[match]
+shape = [
+  '\d\d/\d\d/\d{4}', '.+ \d\d/\d\d/\d{4} •••• •••• •••• \d{4}( .+)?', '-?[\d,]*\d\.\d\d',
+]
+
+[split]
+column = 2
+pattern = '(.+) (\d\d/\d\d/\d{4}) •••• •••• •••• (\d{4})(?: (-?[\d,]*\d\.\d\d) ([A-Z]{3}))?'
+
+[columns]
+day = 1
+amount = 3
+text = 4
+purchased = 5
+account = 6
+foreign_amount = 7
+foreign_currency = 8
+
+[read]
+day = "%d/%m/%Y"

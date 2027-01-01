@@ -1,0 +1,20 @@
+United Overseas Bank Limited. Company Reg No. 000000000X,,,,,,
+,,,,,,
+Account Statement Details,,,,,,
+,,,,,,
+Account Number:,1111222233335555,,,,,
+Account Type:,EXAMPLE CARD,,,,,
+Statement Date:,01 Feb 2030 To 20 Mar 2030,,,,,
+Statement Balance:,57.50,SGD,,,,
+Transaction Date,Posting Date,Description,Foreign Currency Type,Transaction Amount(Foreign),Local Currency Type,Transaction Amount(Local)
+,,Previous Balance,,,SGD,57.50
+19 Mar 2030,,EXAMPLE CAFE              SINGAPORE    SG,,,SGD,8.80
+17 Mar 2030,18 Mar 2030,"EXAMPLE CAFE              SINGAPORE    SG
+Ref No: 00000000000000000000004",,,SGD,40.00
+14 Mar 2030,14 Mar 2030,PAYMENT RECEIVED,,,SGD,-57.50
+,,Previous Balance,,,SGD,250.00
+10 Mar 2030,12 Mar 2030,"INVENTED BOOKS            LONDON       GB
+Ref No: 00000000000000000000003",GBP,10.00,SGD,-17.50
+27 Feb 2030,01 Mar 2030,"INVENTED BOOKS            LONDON       GB
+Ref No: 00000000000000000000002",GBP,41.50,SGD,75.00
+20 Feb 2030,20 Feb 2030,PAYMENT RECEIVED,,,SGD,-250.00

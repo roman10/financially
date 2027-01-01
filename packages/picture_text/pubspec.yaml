@@ -1,0 +1,20 @@
+name: picture_text
+description: The words in a picture, such as a scan, and where they are.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  # The first six are for hook/build.dart.
+  archive: ^4.0.0
+  code_assets: ">=1.2.1 <3.0.0"
+  crypto: ^3.0.6
+  download: ^0.1.0
+  hooks: ^2.0.0
+  native_toolchain_c: ^0.19.2
+  ffi: ^2.1.0
+dev_dependencies:
+  # Its tests can draw pages and scan them.
+  pdf_text: ^0.1.0
+  test: ^1.31.0

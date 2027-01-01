@@ -1,0 +1,16 @@
+// Application-level settings for the Runner target.
+
+// The application's name, also in the menu bar and of its file. Builds that aren't a release say so
+// first, so that it can still be read where a long name is cut off. `appName` in the app has these too.
+PRODUCT_NAME = Pursefolk
+PRODUCT_NAME[config=Debug] = Debug Pursefolk
+PRODUCT_NAME[config=Profile] = QA Pursefolk
+
+// The person's ledger is in a folder with this name, and its key in the Keychain has it too. So it
+// can't change once there is a ledger. Builds for development have their own, and never see that one.
+PRODUCT_BUNDLE_IDENTIFIER = com.roman10.pursefolk
+PRODUCT_BUNDLE_IDENTIFIER[config=Debug] = com.roman10.pursefolk.dev
+PRODUCT_BUNDLE_IDENTIFIER[config=Profile] = com.roman10.pursefolk.dev
+
+// The copyright displayed in application information
+PRODUCT_COPYRIGHT = Copyright © 2026 Pursefolk

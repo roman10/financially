@@ -1,0 +1,25 @@
+# UOB credit card statements in a shorter layout that starts with the posting day, without foreign
+# amounts or the balance before. Purchases are positive.
+id = "sg.uob.card.v3"
+bank = "UOB"
+account = "Liabilities:UOB:Card"
+
+[match]
+header = ["Posting Date", "Trans Date", "Description", "Transaction Amount(Local)"]
+
+[find]
+account = 'Account Number:,(\d+)'
+currency = 'Account Number:,\d+,([A-Z]{3})'
+balance = 'Statement Balance:,(-?[\d,]*\d(\.\d+)?)'
+# A row posted on this day can be on this statement or on the next one.
+balance_day = 'Statement Date:,(\d+ \w+ \d+)'
+
+[columns]
+day = "Posting Date"
+purchased = "Trans Date"
+text = "Description"
+amount = "Transaction Amount(Local)"
+
+[read]
+day = "%d %b %Y"
+owed_is_positive = true

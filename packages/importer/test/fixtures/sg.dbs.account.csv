@@ -1,0 +1,28 @@
+
+
+
+
+
+
+
+
+
+
+
+Account Details For:,DBS Example Account 111-222222-3
+Statement as at:,20 Mar 2030 
+
+Currency:, USD - US Dollar
+
+Available Balance:,900.00
+Ledger Balance:,1000.00
+
+Transaction Date,Value Date,Statement Code,Reference,Debit Amount,Credit Amount,Client Reference,Additional Reference, Misc Reference
+
+20 Mar 2030,20 Mar 2030,ITR,, 25.00, ,EXAMPLE TRANSFER,OTHER:EXAMPLE PERSON,,
+11 Mar 2030,12 Mar 2030,INT,,,0.45,,,,
+04 Mar 2030,04 Mar 2030,TT,INVENTED CORP, , 300.00,SALARY,FOR MARCH, WITH BONUS,,
+
+
+
+

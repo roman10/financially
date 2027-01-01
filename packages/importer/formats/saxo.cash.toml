@@ -1,0 +1,24 @@
+# Saxo Bank account statement: the cash in one account, saved as CSV. Every row has the balance after
+# it. The file doesn't say which currency it is in, so that has to be in its name.
+id = "saxo.cash"
+bank = "Saxo"
+account = "Assets:Saxo"
+currency_in_name = [
+  "SGD", "USD", "EUR", "GBP", "HKD", "JPY", "AUD", "CAD", "CHF", "CNH", "DKK", "MYR", "NOK", "NZD",
+  "SEK",
+]
+
+[match]
+header = [
+  "Account ID", "Posting Date", "Value Date", "Event", "Net Change", "Cash Balance", "Comment",
+]
+
+[columns]
+day = "Posting Date"
+text = ["Event", "Comment"]
+amount = "Net Change"
+balance = "Cash Balance"
+account = "Account ID"
+
+[read]
+day = "%d-%b-%Y"

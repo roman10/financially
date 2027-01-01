@@ -1,0 +1,28 @@
+# DBS and POSB accounts in Singapore dollars: "Transaction History" saved as CSV from digibank.
+# Some text has commas that the bank doesn't quote, so a line can have more cells than the header.
+# They all belong to the last column.
+id = "sg.dbs.account.v2"
+bank = "DBS"
+account = "Assets:DBS"
+currency = "SGD"
+
+[match]
+header = [
+  "Transaction Date", "Reference", "Debit Amount", "Credit Amount", "Transaction Ref1",
+  "Transaction Ref2", "Transaction Ref3",
+]
+
+[find]
+account = '^Account Details For:,.*?([\d-]{9,}),*$'
+balance = 'Ledger Balance:,(-?[\d,]*\d(\.\d+)?)'
+# The day of the download, not of the newest row.
+balance_day = 'Statement as at:, *(\d+ \w+ \d+)'
+
+[columns]
+day = "Transaction Date"
+text = ["Reference", "Transaction Ref1", "Transaction Ref2", "Transaction Ref3"]
+money_out = "Debit Amount"
+money_in = "Credit Amount"
+
+[read]
+day = "%d %b %Y"

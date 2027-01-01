@@ -1,0 +1,39 @@
+# Morgan Stanley StockPlan Connect: the "Releases Report", saved as CSV. It has the same releases as
+# the "Releases Net Shares Report", which us.morgan-stanley.releases reads, but with a number for
+# each. Read either or both: a release that is in both counts once, because its day and units are the
+# same.
+id = "us.morgan-stanley.releases.v2"
+bank = "Morgan Stanley"
+account = "Assets:MorganStanley"
+currency = "USD"
+note = "This report writes “$” without saying whose dollars, and some downloads have been in another currency than US dollars. It was read as US dollars, so compare a price in it with the one that day on Morgan Stanley’s website. If they differ, undo this import."
+
+[match]
+header = [
+  "Vest Date", "Order Number", "Plan", "Type", "Status", "Price", "Quantity", "Net Cash Proceeds",
+  "Net Share Proceeds", "Tax Payment Method",
+]
+
+[columns]
+day = "Vest Date"
+text = ["Type", "Plan"]
+reference = "Order Number"
+
+[read]
+day = "%d-%b-%Y"
+
+[expect]
+"Status" = ["Complete"]
+# No release has paid out cash so far, so it isn't clear what that would mean.
+"Net Cash Proceeds" = ["$0.00", "0.00"]
+
+[trades]
+action = "Type"
+vested = ["Release"]
+units = "Net Share Proceeds"
+price = "Price"
+commodity = "{Plan}"
+
+# All shares are as they are since the split, also those from before it.
+[since_split]
+'^GSU' = "20 for 1 after 2022-07-15"

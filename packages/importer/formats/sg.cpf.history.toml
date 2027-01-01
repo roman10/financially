@@ -1,0 +1,46 @@
+# CPF transaction history, the PDF for a period that a person chooses. Every row has a column for each
+# of the three accounts, so a transfer between them is one row. Interest comes once a year, as INT.
+#
+# The appendix explains the codes, such as CON for contributions and HSE for housing.
+id = "sg.cpf.history"
+bank = "CPF"
+currency = "SGD"
+
+[match]
+header = [
+  "Date", "Code", "For Mth/ Year of", "Ref", "Ordinary Account ($)", "Special Account ($)",
+  "MediSave Account ($)",
+]
+contains = '^Transaction history$'
+
+[pdf]
+header_lines = 3
+end = '^(REF [A-Z] :|\d+ of \d+$)'
+page = '^(\d+) of (\d+)$'
+
+[[accounts]]
+column = "Ordinary Account ($)"
+account = "Assets:CPF:Ordinary"
+
+[[accounts]]
+column = "Special Account ($)"
+account = "Assets:CPF:Special"
+
+[[accounts]]
+column = "MediSave Account ($)"
+account = "Assets:CPF:MediSave"
+
+[find]
+account = '^\(CPF Account Number: ([A-Z0-9]+)\)$'
+balance_day = '^\(From \d+ \w+ \d+ to (\d+ \w+ \d+)\)$'
+
+[columns]
+day = "Date"
+text = ["Code", "For Mth/ Year of", "Ref"]
+
+[read]
+day = "%d %b %Y"
+
+[rows]
+opening_balance = '^\d+ \w+ \d+,BAL,'
+closing_balance = '^\d+ \w+ \d+,BAL,'

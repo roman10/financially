@@ -1,0 +1,17 @@
+Account details for:,OCBC Example Credit Card 1111-2222-3333-4444
+Credit limit,"SGD 10,000.00"
+Credit left,"SGD 9,000.00"
+
+Transaction history
+Main credit card OCBC Example Credit Card 1111-2222-3333-4444
+Transaction date,Description,Withdrawals (SGD),Deposits (SGD)
+21/03/2030,EXAMPLE CAFE             SINGAPORE    SG,6.40,
+18/03/2030,PAYMENT BY INTERNET,,"1,234.50"
+18/03/2030,EXAMPLE BUS              SINGAPORE    SG,1.19,
+18/03/2030,EXAMPLE BUS              SINGAPORE    SG,1.19,
+
+Supplementary credit card OCBC Example Credit Card 1111-2222-3333-5555
+Transaction date,Description,Withdrawals (SGD),Deposits (SGD)
+20/03/2030,-5555 EXAMPLE TOYS       SINGAPORE    SG,45.00,
+05/03/2030,-5555 EXAMPLE TOYS       SINGAPORE    SG,,10.00
+

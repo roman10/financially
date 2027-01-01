@@ -1,0 +1,28 @@
+# OCBC credit cards: "Transaction history" saved as CSV from online banking. It gives the credit
+# limit but no balance. A supplementary card has a section of its own on the same bill.
+id = "sg.ocbc.card"
+bank = "OCBC"
+account = "Liabilities:OCBC:Card"
+currency = "SGD"
+
+[match]
+header = ["Transaction date", "Description", "Withdrawals (SGD)", "Deposits (SGD)"]
+contains = "Credit limit"
+
+[find]
+account = '^Account details for:,.*?([\d-]{15,}),*$'
+
+[columns]
+day = "Transaction date"
+text = "Description"
+money_out = "Withdrawals (SGD)"
+money_in = "Deposits (SGD)"
+
+[read]
+day = "%d/%m/%Y"
+
+[rows]
+skip = ['^(Main|Supplementary) [Cc]redit [Cc]ard']
+
+[continued]
+text = "Description"
