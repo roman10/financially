@@ -24,4 +24,8 @@ dart analyze .
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved for now.
+Copyright © 2026 roman10 and the Pursefolk contributors.
+
+Pursefolk is under version 3 of the [GNU Affero General Public License](LICENSE), with an [exception](LICENSE-EXCEPTION.md) that lets it be distributed through app stores. The libraries, fonts and models that it uses have licences of their own.
+
+To contribute, read the [contributor terms](CONTRIBUTOR-TERMS.md) first. You agree to them when you sign off your commits with `git commit -s`.
